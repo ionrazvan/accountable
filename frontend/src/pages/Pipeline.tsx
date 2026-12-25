@@ -23,7 +23,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Plus } from 'lucide-react';
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useDeals, useMoveDeal, type Deal } from '../api';
 import { columns, RECENT_DAYS, totals } from '../board';
@@ -335,8 +335,9 @@ function Column({ stage, ids, byId, total, onAdd }: ColumnProps) {
     if (list.scrollHeight - list.scrollTop - list.clientHeight < 400 && limit < ids.length)
       setLimit(limit + CARDS_AT_A_TIME);
   }, [limit, ids.length]);
-  // Observing calls back at once, and again whenever the list changes size.
-  useEffect(() => {
+  // Observing calls back at once, and again whenever the list changes size. A layout effect, because
+  // useEffect would disconnect too late: the observer could fire once the list has left the page.
+  useLayoutEffect(() => {
     const observer = new ResizeObserver(drawMore);
     observer.observe(listRef.current!);
     return () => observer.disconnect();

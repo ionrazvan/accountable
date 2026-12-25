@@ -51,3 +51,4 @@ The dashboard and pipeline were compared with the option B mockup and their size
 - `.` or `-` typed as a value is refused instead of saved as $0.
 - Two failed moves in a row leave the cards where they were last saved.
 - An address such as `/deals/abc` says there is no such record.
+- Leaving the pipeline page no longer logs errors now and then (found by the first CI run).
