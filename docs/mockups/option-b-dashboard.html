@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountable mockup, option B (Bold): dashboard</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="option-b.css">
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Main"></nav>
+<main>
+  <div class="head"><h1>Dashboard</h1><p class="tagline">Three deals won so far in December, and four follow-ups are due.</p></div>
+  <div id="kpis"></div>
+  <div class="row trend">
+    <section class="panel"><h2>Revenue won</h2><p class="sub">By month, 2026</p><div id="line"></div></section>
+    <section class="panel"><h2>Follow-ups</h2><ul id="followups" class="list"></ul></section>
+  </div>
+  <div class="row charts">
+    <section class="panel"><h2>Deals won</h2><p class="sub">By month, 2026</p><div id="bars"></div></section>
+    <section class="panel"><h2>Sales funnel</h2><p class="sub">Value of open and won deals that reached each stage</p><div id="funnel"></div></section>
+    <section class="panel"><h2>Recent activity</h2><ul id="activity" class="list"></ul></section>
+  </div>
+</main>
+</div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+// A funnel from top to bottom. Its width at the top of each stage is the value that reached it,
+// and one smooth curve joins them down each side.
+function funnel(el) {
+  const H = el.clientHeight, ROW = H / FUNNEL.length;
+  el.innerHTML = `<div class="shape"></div>
+    <div class="values">${FUNNEL.map(s => `<div><b>${usd(s.value)}</b><span>${plural(s.count, 'deal')}</span></div>`).join('')}</div>`;
+  const shape = el.querySelector('.shape'), W = shape.clientWidth, mid = W / 2;
+  const half = i => FUNNEL[Math.min(Math.max(i, 0), 4)].value / FUNNEL[0].value * mid;
+  const bend = i => (half(i + 1) - half(i - 1)) / 6;
+  const path = i => {
+    const y = i * ROW, a = half(i), b = half(i + 1), a2 = a + bend(i), b2 = b - bend(i + 1), y1 = y + ROW / 3, y2 = y + ROW * 2 / 3, end = y + ROW;
+    return `M${mid - a},${y}H${mid + a}C${mid + a2},${y1} ${mid + b2},${y2} ${mid + b},${end}H${mid - b}C${mid - b2},${y2} ${mid - a2},${y1} ${mid - a},${y}Z`;
+  };
+  shape.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Value reaching each stage">
+    ${FUNNEL.map((s, i) => `<path d="${path(i)}" fill="${s.color}" data-tip="${s.name}: ${usd(s.value)}"/>`).join('')}
+    ${FUNNEL.slice(1).map((s, i) => `<rect y="${(i + 1) * ROW - 1.5}" width="${W}" height="3" fill="#fff"/>`).join('')}
+    ${FUNNEL.map((s, i) => `<text x="${mid}" y="${(i + .5) * ROW}" class="${s.name.toLowerCase()}">${s.name}</text>`).join('')}</svg>`;
+}
+// The charts fill the height the CSS gives their row.
+const heightOf = id => document.getElementById(id).clientHeight;
+document.fonts.ready.then(() => renderDashboard('b', {
+  line: { color: '#118AB2', get height() { return heightOf('line'); } },
+  bars: { color: '#F78C6B', get height() { return heightOf('bars'); } },
+  funnel,
+}));
+</script>
+</body>
+</html>

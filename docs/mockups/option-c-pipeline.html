@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountable mockup, option C (Flow): pipeline</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="option-c.css">
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Main"></nav>
+<main class="pipeline">
+  <header><h1>Pipeline</h1><p class="sub">Bars show each stage's value, with expected revenue in solid color</p><div id="totals"></div><button class="primary" id="add">Add deal</button></header>
+  <div id="board"></div>
+</main>
+</div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+// Each heading is a bar: its height is the column's value, and the solid part is the expected revenue.
+const tallest = Math.max(...STAGES.map(s => stats(stageDeals(s.name)).value));
+renderPipeline('c', (s, t, note) => `<div class="colhead"><div class="level" data-tip="${s.name}: ${usd(t.expected)} expected of ${usd(t.value)}">
+  <div class="total" style="height:${t.value / tallest * 100}%"><div class="expected" style="height:${t.expected / t.value * 100}%"></div></div></div>
+  <div class="text"><h2>${s.name}<span>${t.count}</span></h2><div class="value">${usd(t.value)}</div><p>${usd(t.expected)} expected</p><p>${note || '&nbsp;'}</p></div></div>`);
+</script>
+</body>
+</html>

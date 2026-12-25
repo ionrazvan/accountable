@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accountable mockup, option B (Bold): pipeline</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="option-b.css">
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Main"></nav>
+<main class="pipeline">
+  <header><h1>Pipeline</h1><div id="totals"></div><button class="primary" id="add">Add deal</button></header>
+  <div id="board"></div>
+</main>
+</div>
+<script src="shared/data.js"></script>
+<script src="shared/mock.js"></script>
+<script>
+renderPipeline('b', (s, t, note) => `<div class="colhead"><h2>${s.name}<span>${t.count}</span></h2>
+  <div class="value">${usd(t.value)}</div><p>${usd(t.expected)} expected</p><p>${note || '&nbsp;'}</p></div>`);
+</script>
+</body>
+</html>

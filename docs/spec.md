@@ -136,10 +136,12 @@ Close and follow-up dates are plain dates; times are stored in UTC. Every table 
 
 Follows the brand skill. Light mode, for screens 1280 pixels wide and up.
 
+The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b-pipeline.html`, each with a screenshot. The headline figures, the funnel and the pipeline's stage headings are solid blocks of brand color. Where a mockup and this spec disagree, the spec wins.
+
 ### Layout
 
 - **Frame:** a white sidebar on the left with the Accountable name and the five sections, each with an icon. The rest is the `#F0F4F5` page background with white, rounded panels and no outlines.
-- **Dashboard:** the page title with a short tagline in Instrument Serif, then the four headline figures in a row. Below them, the revenue line chart (wide) beside the deals won bar chart. Then the funnel, full width, as the centerpiece. Last, follow-ups beside recent activity.
+- **Dashboard:** the page title with a short tagline in Instrument Serif, then the four headline figures in a row. Below them, the revenue line chart with follow-ups on its right. Last, the funnel as the centerpiece, with the deals won bar chart on its left and recent activity on its right. The funnel runs from New at the top to Won at the bottom, narrowing smoothly, and its width at each stage is the value that reached it. Stage names sit inside the funnel, over their color. The two lists scroll inside their panels, so they never make a row taller.
 - **Tables:** one panel per page. Search and filters are on the left above the table, the add button on the right. The name links to the record. Numbers are right-aligned.
 - **Record pages:** the name, status or stage, and edit and delete at the top. Details and linked records are on the left, the timeline on the right with the form to log an activity above it.
 - **Pipeline:** the six columns share the full width and scroll separately. Cards are white on a slightly darker column. A dragged card lifts, and a gap shows where it will land.

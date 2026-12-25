@@ -1,0 +1,70 @@
+/* Option B: bold. Big blocks of brand color for the figures, the funnel and the stage headings. */
+.app { grid-template-columns: 224px 1fr; }
+#nav { padding: 28px 16px; }
+.brand { font-weight: 700; font-size: 24px; letter-spacing: -.035em; padding: 0 10px 30px; }
+#nav a { gap: 12px; padding: 12px 14px; border-radius: 12px; font-weight: 600; margin-bottom: 4px; }
+#nav a[aria-current] { background: var(--green); }
+main { padding: 32px 32px 44px; max-width: 1520px; }
+h1 { font-size: 44px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; }
+.tagline { font-size: 24px; margin-top: 6px; }
+.panel { border-radius: 17px; padding: 26px 28px; }
+.panel h2 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+#kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 26px 0 16px; }
+.kpi { border-radius: 17px; padding: 16px 20px 14px; min-height: 124px; display: flex; flex-direction: column; }
+.kpi h2 { font-size: 16px; font-weight: 600; }
+.kpi .figure { font-size: 36px; font-weight: 700; letter-spacing: -.07em; line-height: 1.1; margin-top: auto; }
+.kpi p { font-size: 13px; font-weight: 500; margin-top: 4px; }
+.kpi:nth-child(1) { background: var(--green); }
+.kpi:nth-child(2) { background: var(--amber); }
+.kpi:nth-child(3) { background: var(--coral); }
+.kpi:nth-child(4) { background: var(--ink); color: #fff; }
+.kpi .late { background: var(--red-dark); color: #fff; padding: 2px 9px; border-radius: 99px; margin-right: 4px; }
+.row { display: grid; gap: 16px; margin-bottom: 16px; }
+.trend { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-auto-rows: 390px; }
+.charts { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr) minmax(0, 1.25fr); grid-auto-rows: 430px; }
+.row .panel { display: flex; flex-direction: column; padding: 24px; }
+/* Compact lists that scroll inside their panel: dates sit on the second line, so most entries take two lines. */
+.row .list { margin-top: 10px; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #CDD8DB transparent; padding-right: 10px; }
+.row .list .more { position: sticky; bottom: 0; background: #fff; }
+.row .list li { padding: 6px 0; position: relative; }
+.row .list time { font-size: 12px; }
+#followups .when { flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 4px; align-self: stretch; }
+#activity time { position: absolute; right: 0; bottom: 7px; }
+#line, #bars, #funnel { flex: 1; margin-top: 20px; }
+#funnel { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 12px; }
+#funnel svg { border-radius: 14px; }
+#funnel text { font: 700 16px 'Instrument Sans', sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#funnel .negotiation, #funnel .won { fill: #fff; }
+#funnel path:nth-of-type(4) { fill: #0D6E8F; } /* dark enough for white text */
+.values { display: grid; grid-template-rows: repeat(5, 1fr); align-items: center; }
+.values { text-align: right; }
+.values b { display: block; font: 700 18px/1.2 var(--mono); letter-spacing: -.06em; }
+.values span { color: var(--muted); font-size: 14px; }
+.kind.stage { background: var(--green); }
+/* Pipeline */
+.pipeline { padding: 28px 24px 20px; max-width: none; }
+.pipeline header { gap: 14px; margin-bottom: 20px; }
+.pipeline h1 { margin-right: auto; }
+#totals { gap: 12px; }
+#totals div { background: #fff; border-radius: 14px; padding: 9px 18px; display: flex; align-items: baseline; gap: 12px; }
+#totals span { font-weight: 600; font-size: 14px; }
+#totals b { font-size: 20px; font-weight: 700; letter-spacing: -.05em; }
+.pipeline .primary { padding: 13px 20px; border-radius: 14px; }
+#board { gap: 10px; }
+.column { background: var(--column); border-radius: 20px; padding: 6px; }
+.colhead { background: var(--c); border-radius: 15px; padding: 13px 14px; }
+.negotiation .colhead { background: #0D6E8F; color: #fff; }
+.won .colhead { color: #fff; }
+.colhead h2 { font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; letter-spacing: -.01em; }
+.colhead h2 span { font: 600 14px/1.6 var(--mono); }
+.colhead .value { font: 700 21px/1.3 var(--mono); letter-spacing: -.06em; margin-top: 10px; }
+.colhead p { font-size: 13px; font-weight: 500; }
+.cards { gap: 6px; margin-top: 6px; border-radius: 14px; }
+.card { border-radius: 14px; padding: 13px 13px 12px; }
+.card strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.card .org { font-size: 13px; color: var(--muted); margin-top: 1px; }
+.card .nums { margin-top: 12px; font-size: 16px; }
+.card .nums b { font-weight: 700; letter-spacing: -.04em; }
+.card .prob { font-size: 13px; font-weight: 600; background: var(--page); padding: 2px 7px; border-radius: 7px; }
+.card .date { color: var(--muted); font-size: 12px; margin-top: 5px; min-height: 20px; }
+.add { padding: 11px 0 7px; }

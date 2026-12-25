@@ -1,0 +1,50 @@
+/* Option A: quiet and precise. Headline figures sit on the page; color appears only where it carries data. */
+.app { grid-template-columns: 212px 1fr; }
+#nav { padding: 28px 14px; }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: -.02em; padding: 0 12px 28px; }
+#nav a { gap: 12px; padding: 10px 12px; border-radius: 10px; font-weight: 500; color: var(--muted); }
+#nav a[aria-current] { background: var(--page); color: var(--ink); font-weight: 600; }
+main { padding: 36px 36px 48px; max-width: 1480px; }
+h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.tagline { font-size: 21px; color: var(--muted); }
+.panel h2 { font-size: 17px; font-weight: 600; }
+#kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 36px 0; }
+.kpi h2 { font-size: 15px; font-weight: 500; color: var(--muted); }
+.kpi .figure { font-size: 38px; font-weight: 500; letter-spacing: -.05em; line-height: 1.25; }
+.kpi .late::after { content: ','; }
+.kpi p { font-size: 14px; color: var(--muted); }
+.row { display: grid; gap: 20px; margin-bottom: 20px; }
+.charts { grid-template-columns: 1.9fr 1fr; }
+.lists { grid-template-columns: 1fr 1fr; }
+#funnel { display: grid; gap: 10px; margin-top: 20px; }
+.step { display: grid; grid-template-columns: 110px 1fr 110px 80px; align-items: center; gap: 20px; }
+.step b { font-weight: 600; }
+.step .track { background: var(--page); border-radius: 6px; }
+.step .bar { height: 24px; background: var(--c); border-radius: 6px; }
+.step .value { font: 600 15px var(--mono); text-align: right; }
+.step .deals { color: var(--muted); font-size: 14px; text-align: right; }
+/* Pipeline */
+.pipeline { padding: 32px 28px 24px; max-width: none; }
+.pipeline header { gap: 40px; margin-bottom: 26px; }
+.pipeline h1 { margin-right: auto; }
+#totals { gap: 40px; }
+#totals span { color: var(--muted); font-size: 14px; display: block; }
+#totals b { font-size: 20px; font-weight: 500; letter-spacing: -.03em; }
+#board { gap: 12px; }
+.column { background: var(--column); border-radius: 14px; padding: 14px 8px 6px; }
+.colhead { padding: 0 6px 12px; }
+.colhead h2 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.colhead h2::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.lost .colhead h2::before { background: #9DB0B6; }
+.colhead h2 span { margin-left: auto; font: 500 13px var(--mono); color: var(--muted); }
+.colhead .value { font: 500 17px var(--mono); letter-spacing: -.03em; margin-top: 6px; }
+.colhead p { font-size: 13px; color: var(--muted); }
+.cards { gap: 8px; border-radius: 10px; }
+.card { border-radius: 10px; padding: 12px; }
+.card strong { font-size: 14px; }
+.card .org { font-size: 13px; color: var(--muted); }
+.card .nums { margin-top: 10px; font-size: 14px; }
+.card .nums b { font-weight: 600; }
+.card .prob { color: var(--muted); font-size: 13px; }
+.card .date { color: var(--muted); font-size: 12px; margin-top: 2px; min-height: 20px; }
+.add { padding: 10px; color: var(--muted); }

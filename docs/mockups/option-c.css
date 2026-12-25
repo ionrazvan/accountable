@@ -1,0 +1,57 @@
+/* Option C: flow. The funnel is one continuous stream; a slim sidebar leaves more room for data. */
+.app { grid-template-columns: 108px 1fr; }
+#nav { padding: 24px 10px; }
+.brand { font-weight: 700; font-size: 14px; letter-spacing: -.02em; text-align: center; padding-bottom: 24px; }
+#nav a { flex-direction: column; gap: 5px; padding: 11px 2px; border-radius: 14px; font-size: 12.5px; font-weight: 500; margin-bottom: 6px; color: var(--muted); }
+#nav a[aria-current] { background: var(--ink); color: #fff; font-weight: 600; }
+main { padding: 34px 32px 44px; max-width: 1520px; }
+.head { display: flex; align-items: baseline; gap: 20px; }
+h1 { font-size: 34px; font-weight: 600; letter-spacing: -.03em; }
+.tagline { font-size: 24px; color: var(--muted); }
+.panel { border-radius: 20px; }
+.panel h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+#kpis { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; background: #fff; border-radius: 20px; padding: 24px 28px; margin: 22px 0 18px; align-items: end; gap: 28px; }
+.kpi h2 { font-size: 15px; font-weight: 500; color: var(--muted); }
+.kpi .figure { font-size: 28px; font-weight: 500; letter-spacing: -.05em; line-height: 1.35; }
+.kpi:first-child .figure { font-size: 56px; font-weight: 600; letter-spacing: -.08em; line-height: 1.1; }
+.kpi .late::after { content: ','; }
+.kpi p { font-size: 14px; color: var(--muted); }
+.row { display: grid; gap: 18px; margin-bottom: 18px; }
+.charts { grid-template-columns: 2.1fr 1fr; }
+.lists { grid-template-columns: 1fr 1fr; }
+#funnel { margin-top: 18px; position: relative; }
+.names { display: grid; grid-template-columns: repeat(5, 1fr); }
+.names b { font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.names b::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.names .value { font: 500 22px/1.4 var(--mono); letter-spacing: -.05em; }
+.names .deals { color: var(--muted); font-size: 14px; }
+#funnel svg { margin-top: 10px; border-radius: 12px; }
+.list li { padding: 7px 0; }
+/* Pipeline */
+.pipeline { padding: 28px 24px 20px; max-width: none; }
+.pipeline header { gap: 36px; margin-bottom: 24px; }
+.pipeline header .sub { margin: 6px auto 0 -16px; }
+#totals { gap: 32px; }
+#totals div { display: flex; align-items: baseline; gap: 10px; }
+#totals span { color: var(--muted); font-size: 14px; }
+#totals b { font-size: 24px; font-weight: 500; letter-spacing: -.05em; }
+#board { gap: 12px; }
+.colhead .level { height: 92px; display: flex; align-items: flex-end; }
+.colhead .total { width: 100%; background: color-mix(in srgb, var(--c) 30%, white); border-radius: 12px 12px 0 0; display: flex; align-items: flex-end; overflow: hidden; }
+.colhead .expected { width: 100%; background: var(--c); }
+.colhead .text { background: #fff; padding: 11px 13px 12px; border-radius: 0 0 12px 12px; }
+.colhead h2 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+.colhead h2 span { font: 500 13px/1.7 var(--mono); color: var(--muted); }
+.colhead .value { font: 500 19px var(--mono); letter-spacing: -.05em; }
+.colhead p { font-size: 13px; color: var(--muted); }
+.lost .colhead .total { background: var(--c); }
+.cards { gap: 6px; background: var(--column); padding: 6px; margin-top: 10px; border-radius: 14px 14px 0 0; }
+.card { border-radius: 10px; padding: 10px 11px; }
+.card strong { font-size: 14px; }
+.card .org { font-size: 13px; color: var(--muted); }
+.card .nums { margin-top: 6px; font-size: 14px; }
+.card .nums b { font-weight: 600; }
+.card .prob { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.card .prob::before { content: ''; width: 34px; height: 5px; border-radius: 5px; background: linear-gradient(to right, var(--ink) var(--p), var(--column) var(--p)); }
+.card .date { color: var(--muted); font-size: 12px; margin-top: 2px; min-height: 20px; }
+.add { padding: 10px; background: var(--column); border-radius: 0 0 14px 14px; }
