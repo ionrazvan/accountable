@@ -24,4 +24,4 @@ Update `docs/STATUS.md` when you finish a piece of work. A change also updates `
 ## Hooks
 
 - `lefthook.yml`: before each commit, formats the staged files, then runs lint, types and gitleaks. `npm install` sets it up
-- `.claude/settings.json` and `.claude/hooks/`, for Claude Code only: `npm run check:quick` runs at the end of each turn, and a failure is sent back once to fix. Edits to `.env` are blocked, as is any shell command that names it
+- `.claude/settings.json` and `.claude/hooks/`, for Claude Code only: `npm run check:quick` runs at the end of each turn that changed anything but documents, and a failure is sent back once to fix. Edits to `.env` are blocked, as is any shell command that names it
