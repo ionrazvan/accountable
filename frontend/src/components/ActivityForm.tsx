@@ -152,7 +152,7 @@ export function ActivityForm({ contactId, dealId, activity, onClose }: Props) {
         </button>
       </div>
       {error && (
-        <p role="alert" className="text-raspberry-ink col-span-2 text-sm font-semibold">
+        <p role="alert" className="text-raspberry-text col-span-2 text-sm font-semibold">
           {error}
         </p>
       )}

@@ -61,7 +61,7 @@ export function Picker({ options, value, newName, onChange, canAdd, ...trigger }
       <Popover.Content
         align="start"
         sideOffset={4}
-        className="animate-pop z-50 w-(--radix-popover-trigger-width) rounded-xl bg-white p-2 shadow-[0_8px_30px_rgb(7_59_76/0.25)]"
+        className="animate-pop z-50 w-(--radix-popover-trigger-width) rounded-xl bg-raised p-2 shadow-[0_8px_30px_var(--color-picker-shadow)]"
       >
         <Command shouldFilter={false} loop>
           <Command.Input

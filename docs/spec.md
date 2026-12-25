@@ -174,6 +174,7 @@ These colors change with the mode:
 | Panels, cards and the sidebar | White | Black |
 | Dialogs, pickers and chart tooltips | White | `#0B3442` |
 | Pipeline columns | `#E3EAEC` | `#0B3442` |
+| Hovered buttons | `#E3EAEC` | `#124556` |
 | Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
 | Secondary text | `#4A6872` | `#9DB2B9` |
 | Won | Midnight `#073B4C`, white text | Sea Mist `#CDD8DB`, Midnight text |

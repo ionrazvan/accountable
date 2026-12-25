@@ -6,12 +6,14 @@ import { plural, wholeMoney } from '../format';
 /** Wide enough for the longest stage name, so no section is narrower than its name needs. */
 export const MIN_WIDTH = 130;
 const FILL: Record<string, string> = {
-  New: '#06D6A0',
-  Qualified: '#FFC145',
-  Proposal: '#F78C6B',
-  Negotiation: '#0D6E8F',
-  Won: '#073B4C',
+  New: 'var(--color-green)',
+  Qualified: 'var(--color-marigold)',
+  Proposal: 'var(--color-coral)',
+  Negotiation: 'var(--color-cerulean-ink)',
+  Won: 'var(--color-won)',
 };
+
+const LABEL: Record<string, string> = { Negotiation: 'fill-white', Won: 'fill-on-won' };
 
 /** The width at the top of each stage: its share of the first stage's value, but never below the minimum. */
 export function funnelWidths(values: number[], full: number, minimum = MIN_WIDTH): number[] {
@@ -70,7 +72,13 @@ export function Funnel({ stages }: { stages: FunnelStage[] }) {
             </path>
           ))}
           {stages.slice(1).map((s, i) => (
-            <rect key={s.stage} y={(i + 1) * row - 1.5} width={size.width} height={3} fill="#fff" />
+            <rect
+              key={s.stage}
+              y={(i + 1) * row - 1.5}
+              width={size.width}
+              height={3}
+              fill="var(--color-panel)"
+            />
           ))}
           {stages.map((s, i) => (
             <text
@@ -79,7 +87,7 @@ export function Funnel({ stages }: { stages: FunnelStage[] }) {
               y={(i + 0.5) * row}
               textAnchor="middle"
               dominantBaseline="central"
-              className={`pointer-events-none text-base font-bold ${s.stage === 'Negotiation' || s.stage === 'Won' ? 'fill-white' : 'fill-midnight'}`}
+              className={`pointer-events-none text-base font-bold ${LABEL[s.stage] ?? 'fill-midnight'}`}
             >
               {s.stage}
             </text>

@@ -58,7 +58,7 @@ function StatusFilter({ contacts }: { contacts: Contact[] }) {
           type="button"
           aria-pressed={chosen === status}
           onClick={() => setView({ status, page: '' })}
-          className="aria-pressed:bg-midnight rounded-lg px-3 py-1.5 text-sm font-semibold aria-pressed:text-white"
+          className="aria-pressed:bg-won rounded-lg px-3 py-1.5 text-sm font-semibold aria-pressed:text-on-won"
         >
           {status ? LABELS[status as Contact['status']] : 'All'}{' '}
           <span className="font-mono text-xs">

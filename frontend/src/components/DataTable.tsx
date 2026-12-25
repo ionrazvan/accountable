@@ -180,7 +180,7 @@ export function DataTable<T extends { id: number }>({
                   >
                     <button
                       type="button"
-                      className={`text-muted hover:text-midnight inline-flex items-center gap-1 rounded font-semibold ${column.numeric ? 'flex-row-reverse' : ''}`}
+                      className={`text-muted hover:text-ink inline-flex items-center gap-1 rounded font-semibold ${column.numeric ? 'flex-row-reverse' : ''}`}
                       onClick={() => sortBy(column.id)}
                     >
                       {column.header}

@@ -62,7 +62,7 @@ export function DeleteDialog({ kind, id, name, warning, onClose, onDeleted }: Pr
             {warning}
           </AlertDialog.Description>
           {remove.error && (
-            <p role="alert" className="text-raspberry-ink mt-3 text-sm font-semibold">
+            <p role="alert" className="text-raspberry-text mt-3 text-sm font-semibold">
               It couldn't be deleted. {remove.error.message}
             </p>
           )}

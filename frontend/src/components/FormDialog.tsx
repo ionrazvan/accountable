@@ -14,9 +14,9 @@ interface Props {
   children: ReactNode;
 }
 
-export const OVERLAY = 'bg-midnight/40 fixed inset-0 z-30';
+export const OVERLAY = 'bg-scrim fixed inset-0 z-30';
 export const BOX =
-  'animate-pop fixed top-1/2 left-1/2 z-40 w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-2xl';
+  'animate-pop fixed top-1/2 left-1/2 z-40 w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-raised p-6 shadow-2xl';
 
 /** Enter saves from a text box too; Shift+Enter starts a new line. */
 export function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -48,7 +48,7 @@ export function FormDialog({
           <form noValidate onSubmit={onSubmit}>
             <div className="grid grid-cols-2 gap-x-4 gap-y-3">{children}</div>
             {error && (
-              <p role="alert" className="text-raspberry-ink mt-4 text-sm font-semibold">
+              <p role="alert" className="text-raspberry-text mt-4 text-sm font-semibold">
                 {error}
               </p>
             )}
@@ -72,7 +72,7 @@ export function FormDialog({
 
           <AlertDialog.Root open={asking} onOpenChange={setAsking}>
             <AlertDialog.Portal>
-              <AlertDialog.Overlay className="bg-midnight/40 fixed inset-0 z-40" />
+              <AlertDialog.Overlay className="bg-scrim fixed inset-0 z-40" />
               <AlertDialog.Content className={`${BOX} !z-50 !w-[420px]`}>
                 <AlertDialog.Title className="text-lg font-bold">
                   Discard your changes?
@@ -122,7 +122,7 @@ export function Field({ label, error, wide, children }: FieldProps) {
         'aria-describedby': error ? `${id}-error` : undefined,
       })}
       {error && (
-        <p id={`${id}-error`} className="text-raspberry-ink mt-1 text-sm">
+        <p id={`${id}-error`} className="text-raspberry-text mt-1 text-sm">
           {error}
         </p>
       )}

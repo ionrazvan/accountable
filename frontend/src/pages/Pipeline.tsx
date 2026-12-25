@@ -248,7 +248,7 @@ function Board({ deals, onAdd }: { deals: Deal[]; onAdd: (stage: Stage) => void 
         ).map(([label, cents]) => (
           <div
             key={label}
-            className="flex items-baseline gap-3 rounded-[14px] bg-white px-[18px] py-[9px]"
+            className="flex items-baseline gap-3 rounded-[14px] bg-panel px-[18px] py-[9px]"
           >
             <span className="text-sm font-semibold">{label}</span>
             <b className="font-mono text-xl tracking-tighter">{wholeMoney(cents)}</b>
@@ -263,7 +263,7 @@ function Board({ deals, onAdd }: { deals: Deal[]; onAdd: (stage: Stage) => void 
         </button>
       </header>
       {deals.length === 0 && (
-        <p className="mb-3 rounded-2xl bg-white px-4 py-3 text-sm">
+        <p className="mb-3 rounded-2xl bg-panel px-4 py-3 text-sm">
           No deals yet. Use "Add deal" to put your first one on the board.
         </p>
       )}
@@ -378,7 +378,7 @@ function Column({ stage, ids, byId, total, onAdd }: ColumnProps) {
       </SortableContext>
       <button
         type="button"
-        className="hover:bg-mist mt-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold"
+        className="hover:bg-column-hover mt-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold"
         aria-label={`Add deal to ${stage}`}
         onClick={() => onAdd(stage)}
       >
@@ -423,7 +423,7 @@ const Card = memo(function Card({ deal }: { deal: Deal }) {
 const CardFace = memo(function CardFace({ deal, lifted }: { deal: Deal; lifted?: boolean }) {
   return (
     <article
-      className={`rounded-[14px] bg-white px-[13px] pt-[13px] pb-3 ${lifted ? 'rotate-2 cursor-grabbing shadow-xl' : ''}`}
+      className={`rounded-[14px] bg-panel px-[13px] pt-[13px] pb-3 ${lifted ? 'rotate-2 cursor-grabbing shadow-xl' : ''}`}
     >
       <h3 className="text-[15px] leading-snug font-bold break-words">{deal.name}</h3>
       <p className="text-muted truncate text-[13px]">{deal.organization_name}</p>

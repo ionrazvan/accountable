@@ -1,24 +1,44 @@
 @import 'tailwindcss';
 
-/* The brand's colors and fonts. The darker shades carry small text (see the spec). */
-@theme {
+/*
+ * Every color is defined here (see the spec). `static` keeps the tokens that only components'
+ * `var()` uses. The first group is the same in both modes; the rest are named for what they're for.
+ */
+@theme static {
   --color-midnight: #073b4c;
-  --color-muted: #4a6872;
-  --color-page: #f0f4f5;
-  --color-column: #e3eaec;
-  --color-mist: #cdd8db;
-  --color-edge: #6b858e;
   --color-green: #06d6a0;
-  --color-green-ink: #057a5c;
+  --color-green-hover: #05c291;
   --color-marigold: #ffc145;
-  --color-amber-ink: #8a5a00;
   --color-coral: #f78c6b;
-  --color-coral-ink: #b0452a;
   --color-cerulean: #118ab2;
   --color-cerulean-ink: #0d6e8f;
-  --color-raspberry: #ef476f;
   --color-raspberry-ink: #c4274d;
+  --color-danger-hover: #a81f40;
+  --color-edge: #6b858e;
 
+  --color-ink: #073b4c;
+  --color-muted: #4a6872;
+  --color-page: #f0f4f5;
+  --color-panel: #fff;
+  --color-raised: #fff;
+  --color-column: #e3eaec;
+  --color-hover: #e3eaec;
+  --color-column-hover: #cdd8db;
+  --color-underline: #cdd8db;
+  --color-won: #073b4c;
+  --color-on-won: #fff;
+  --color-lost: #cdd8db;
+  --color-on-lost: #073b4c;
+  --color-raspberry-text: #c4274d;
+  --color-focus: #0d6e8f;
+  --color-placeholder: color-mix(in oklab, currentcolor 50%, transparent);
+  --color-tooltip-revenue: #118ab2;
+  --color-scrim: color-mix(in oklab, #073b4c 40%, transparent);
+  --color-tooltip-shadow: rgb(7 59 76 / 0.2);
+  --color-picker-shadow: rgb(7 59 76 / 0.25);
+}
+
+@theme {
   --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -32,13 +52,40 @@
   }
 }
 
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #cdd8db;
+  --color-muted: #9db2b9;
+  --color-page: #04232e;
+  --color-panel: #000;
+  --color-raised: #0b3442;
+  --color-column: #0b3442;
+  --color-hover: #124556;
+  --color-column-hover: #04232e;
+  --color-underline: #4a6872;
+  --color-won: #cdd8db;
+  --color-on-won: #073b4c;
+  --color-lost: #4a6872;
+  --color-on-lost: #fff;
+  --color-raspberry-text: #ff8fa8;
+  --color-focus: #118ab2;
+  --color-placeholder: #9db2b9;
+  --color-tooltip-revenue: #cdd8db;
+  --color-scrim: rgb(0 0 0 / 0.6);
+  --color-tooltip-shadow: rgb(0 0 0 / 0.6);
+  --color-picker-shadow: rgb(0 0 0 / 0.6);
+}
+
 @layer base {
   body {
-    @apply bg-page text-midnight font-sans antialiased;
+    @apply bg-page text-ink font-sans antialiased;
   }
   :focus-visible {
-    outline: 3px solid var(--color-cerulean-ink);
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
+  }
+  ::placeholder {
+    color: var(--color-placeholder);
   }
   button:not(:disabled),
   [role='button'],
@@ -47,7 +94,7 @@
     cursor: pointer;
   }
   input[type='checkbox'] {
-    accent-color: var(--color-midnight);
+    accent-color: var(--color-ink);
   }
 }
 
@@ -56,25 +103,25 @@
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-green hover:bg-[#05c291];
+    @apply bg-green text-midnight hover:bg-green-hover;
   }
   .btn-secondary {
-    @apply bg-page hover:bg-column;
+    @apply bg-page hover:bg-hover;
   }
   .btn-danger {
-    @apply bg-raspberry-ink text-white hover:bg-[#a81f40];
+    @apply bg-raspberry-ink text-white hover:bg-danger-hover;
   }
   .icon-btn {
-    @apply text-muted hover:bg-column hover:text-midnight inline-flex rounded-lg p-1.5;
+    @apply text-muted hover:bg-hover hover:text-ink inline-flex rounded-lg p-1.5;
   }
   .field {
-    @apply border-edge w-full rounded-xl border bg-white px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink;
+    @apply border-edge w-full rounded-xl border bg-panel px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink;
   }
   .panel {
-    @apply rounded-[17px] bg-white p-6;
+    @apply rounded-[17px] bg-panel p-6;
   }
   .link {
-    @apply font-semibold underline decoration-mist underline-offset-4 hover:decoration-midnight;
+    @apply font-semibold underline decoration-underline underline-offset-4 hover:decoration-ink;
   }
   .badge {
     @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;

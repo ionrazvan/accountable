@@ -28,13 +28,13 @@ export function Toast() {
   return (
     <div
       role="alert"
-      className="bg-midnight animate-pop fixed right-6 bottom-6 z-50 flex max-w-md items-center gap-4 rounded-2xl py-3 pr-3 pl-5 text-sm text-white shadow-xl"
+      className="bg-won animate-pop fixed right-6 bottom-6 z-50 flex max-w-md items-center gap-4 rounded-2xl py-3 pr-3 pl-5 text-sm text-on-won shadow-xl"
     >
       <span>{shown.text}</span>
       {shown.retry && (
         <button
           type="button"
-          className="btn btn-primary text-midnight shrink-0"
+          className="btn btn-primary shrink-0"
           onClick={() => {
             set(null);
             shown.retry!();
@@ -46,7 +46,7 @@ export function Toast() {
       <button
         type="button"
         aria-label="Dismiss"
-        className="rounded-lg p-1.5 hover:bg-white/15"
+        className="rounded-lg p-1.5 hover:bg-on-won/15"
         onClick={() => set(null)}
       >
         <X size={16} />

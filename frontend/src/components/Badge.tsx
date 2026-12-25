@@ -2,9 +2,9 @@ import type { Status } from '../api';
 import { STAGE_COLOR, type Stage } from '../stages';
 
 const STATUS_COLOR: Record<Status, string> = {
-  Customer: 'bg-green',
-  Lead: 'bg-marigold',
-  Qualified: 'bg-coral',
+  Customer: 'bg-green text-midnight',
+  Lead: 'bg-marigold text-midnight',
+  Qualified: 'bg-coral text-midnight',
 };
 
 export const StageBadge = ({ stage }: { stage: Stage }) => (

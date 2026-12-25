@@ -1,6 +1,6 @@
 # Status
 
-The MVP is built: all seven phases of `docs/plan.md`.
+The MVP is built: all seven phases of `docs/plan.md`. Dark mode is done too (`docs/changes/dark-mode/`).
 
 ## Running it
 
@@ -29,6 +29,13 @@ Each commit formats the staged files and runs lint, types and gitleaks first, th
 
 - Screens at 1280 and 1440 wide, text contrast, no outside requests, Ctrl+C (on Windows).
 - With the data sizes in R4: pages load within 1 second, and typing and sorting respond within 100 ms. On a production build, 95% of drag responses took under 28 ms and the slowest 127 ms, within the 150 ms limit. Dev mode is slower (slowest 147 ms) and isn't what R4 measures.
+
+Dark mode, on Windows in Chrome:
+
+- Every section and record page, the dialogs, picker, message and chart tooltips at 1280 and 1440 wide. Hover, focus, errors, a disabled field, a dragged card and an empty app at 1280.
+- Light mode compared pixel by pixel with screenshots from before the change: only the toggle differs, apart from a few pixels of rendering noise that also vary between identical runs.
+- The production build looks the same as `npm run dev`.
+- Light mode still falls short of 4.5:1 for chart tooltip values and placeholder text, as it did before. Dark mode passes.
 
 ## Not checked
 

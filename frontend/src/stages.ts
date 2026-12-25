@@ -13,12 +13,12 @@ export const STAGES = Object.keys(PROBABILITY) as Stage[];
 export const isOpen = (stage: Stage) => stage !== 'Won' && stage !== 'Lost';
 
 export const STAGE_COLOR: Record<Stage, string> = {
-  New: 'bg-green',
-  Qualified: 'bg-marigold',
-  Proposal: 'bg-coral',
+  New: 'bg-green text-midnight',
+  Qualified: 'bg-marigold text-midnight',
+  Proposal: 'bg-coral text-midnight',
   Negotiation: 'bg-cerulean-ink text-white',
-  Won: 'bg-midnight text-white',
-  Lost: 'bg-mist',
+  Won: 'bg-won text-on-won',
+  Lost: 'bg-lost text-on-lost',
 };
 
 interface Dated {

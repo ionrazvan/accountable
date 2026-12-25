@@ -71,7 +71,7 @@ export function FollowUps({ items }: { items: Activity[] }) {
       {items.length > FIRST_FOLLOW_UPS && (
         <button
           type="button"
-          className="link sticky bottom-0 w-full bg-white py-1.5 text-left"
+          className="link sticky bottom-0 w-full bg-panel py-1.5 text-left"
           onClick={() => setAll(!all)}
         >
           {all ? 'Show fewer' : `Show all ${items.length}`}

@@ -1,6 +1,7 @@
 import { Briefcase, Building2, LayoutDashboard, SquareKanban, Users } from 'lucide-react';
 import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
+import { ThemeToggle } from './ThemeToggle';
 import { Toast } from './Toast';
 
 const SECTIONS = [
@@ -19,15 +20,18 @@ export function Layout() {
 
   return (
     <div className="grid min-h-screen grid-cols-[224px_minmax(0,1fr)]">
-      <nav aria-label="Main" className="bg-white">
+      <nav aria-label="Main" className="bg-panel">
         <div className="sticky top-0 px-4 py-7">
-          <div className="px-2.5 pb-[30px] text-2xl font-bold tracking-[-0.035em]">Accountable</div>
+          <div className="flex items-center justify-between px-2.5 pb-[30px]">
+            <div className="text-2xl font-bold tracking-[-0.035em]">Accountable</div>
+            <ThemeToggle />
+          </div>
           {SECTIONS.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
               end={to === '/'}
-              className="hover:bg-page aria-[current=page]:bg-green mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold"
+              className="hover:bg-page aria-[current=page]:bg-green aria-[current=page]:text-midnight mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold"
             >
               <Icon size={20} aria-hidden />
               {label}

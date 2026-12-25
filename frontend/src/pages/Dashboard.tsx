@@ -38,12 +38,14 @@ const LONG_MONTHS = [
 const AXIS = {
   tickLine: false,
   axisLine: false,
-  tick: { fill: '#4A6872', fontSize: 12, fontFamily: 'JetBrains Mono Variable' },
+  tick: { fill: 'var(--color-muted)', fontSize: 12, fontFamily: 'JetBrains Mono Variable' },
 };
 const TOOLTIP = {
   border: 'none',
   borderRadius: 12,
-  boxShadow: '0 6px 20px rgb(7 59 76 / 0.2)',
+  background: 'var(--color-raised)',
+  color: 'var(--color-ink)',
+  boxShadow: '0 6px 20px var(--color-tooltip-shadow)',
   fontSize: 13,
 };
 
@@ -96,18 +98,19 @@ function RevenueChart({ months }: { months: Month[] }) {
   return (
     <ResponsiveContainer>
       <LineChart data={data} margin={{ top: 24, right: 34 }}>
-        <CartesianGrid vertical={false} stroke="#E3EAEC" />
+        <CartesianGrid vertical={false} stroke="var(--color-column)" />
         <XAxis dataKey="name" {...AXIS} interval={0} tickMargin={8} />
         <YAxis {...AXIS} width={60} tickFormatter={(v: number) => wholeMoney(v * 100)} />
         <Tooltip
           contentStyle={TOOLTIP}
+          itemStyle={{ color: 'var(--color-tooltip-revenue)' }}
           formatter={(v) => [wholeMoney(Number(v) * 100), 'Revenue won']}
         />
         <Line
           dataKey="dollars"
-          stroke="#118AB2"
+          stroke="var(--color-cerulean)"
           strokeWidth={3}
-          dot={{ r: 4, fill: '#118AB2', stroke: '#fff' }}
+          dot={{ r: 4, fill: 'var(--color-cerulean)', stroke: 'var(--color-panel)' }}
           activeDot={{ r: 6 }}
           isAnimationActive={false}
         >
@@ -120,7 +123,7 @@ function RevenueChart({ months }: { months: Month[] }) {
                   x={Number(x)}
                   y={Number(y) - 12}
                   textAnchor="middle"
-                  className="fill-midnight font-mono text-xs font-semibold"
+                  className="fill-ink font-mono text-xs font-semibold"
                 >
                   {wholeMoney(Number(value) * 100)}
                 </text>
@@ -141,14 +144,19 @@ function DealsChart({ months }: { months: Month[] }) {
         <XAxis dataKey="name" {...AXIS} interval={0} tickFormatter={(name: string) => name[0]} />
         <Tooltip
           contentStyle={TOOLTIP}
-          cursor={{ fill: '#F0F4F5' }}
+          cursor={{ fill: 'var(--color-page)' }}
           formatter={(v) => [String(v), 'Deals won']}
         />
-        <Bar dataKey="count" fill="#F78C6B" radius={[5, 5, 0, 0]} isAnimationActive={false}>
+        <Bar
+          dataKey="count"
+          fill="var(--color-coral)"
+          radius={[5, 5, 0, 0]}
+          isAnimationActive={false}
+        >
           <LabelList
             dataKey="count"
             position="top"
-            fill="#073B4C"
+            fill="var(--color-ink)"
             className=" font-mono text-xs font-semibold"
           />
         </Bar>
@@ -164,22 +172,34 @@ function Content({ data, onAddDeal }: { data: Data; onAddDeal: () => void }) {
       <PageTitle>Dashboard</PageTitle>
       <p className="mt-1.5 font-serif text-2xl">{tagline(data)}</p>
       <div className="mt-[26px] mb-4 grid grid-cols-4 gap-4">
-        <Figure label="Revenue won this month" value={wholeMoney(won.value_cents)} color="bg-green">
+        <Figure
+          label="Revenue won this month"
+          value={wholeMoney(won.value_cents)}
+          color="bg-green text-midnight"
+        >
           {plural(won.count, 'deal')}, {wholeMoney(last.value_cents)} last month
         </Figure>
-        <Figure label="Open pipeline" value={wholeMoney(open.value_cents)} color="bg-marigold">
+        <Figure
+          label="Open pipeline"
+          value={wholeMoney(open.value_cents)}
+          color="bg-marigold text-midnight"
+        >
           {plural(open.count, 'open deal')}
         </Figure>
-        <Figure label="Expected revenue" value={wholeMoney(data.expected_cents)} color="bg-coral">
+        <Figure
+          label="Expected revenue"
+          value={wholeMoney(data.expected_cents)}
+          color="bg-coral text-midnight"
+        >
           Value times probability of close
         </Figure>
         <Figure
           label="Follow-ups due"
           value={String(due.overdue + due.today)}
-          color="bg-midnight text-white"
+          color="bg-won text-on-won"
         >
           {due.overdue > 0 && (
-            <span className="badge bg-raspberry-ink mr-1.5">{due.overdue} overdue</span>
+            <span className="badge bg-raspberry-ink mr-1.5 text-white">{due.overdue} overdue</span>
           )}
           {due.today} due today
         </Figure>

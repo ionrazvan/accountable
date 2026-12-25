@@ -18,12 +18,12 @@ export function RecordHeader({ name, badges, onEdit, onDelete }: Props) {
       </div>
       {badges}
       <div className="ml-auto flex gap-2">
-        <button type="button" className="btn bg-white hover:bg-column" onClick={onEdit}>
+        <button type="button" className="btn bg-panel hover:bg-hover" onClick={onEdit}>
           <Pencil size={16} aria-hidden /> Edit
         </button>
         <button
           type="button"
-          className="btn text-raspberry-ink bg-white hover:bg-column"
+          className="btn text-raspberry-text bg-panel hover:bg-hover"
           onClick={onDelete}
         >
           <Trash2 size={16} aria-hidden /> Delete
