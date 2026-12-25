@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/* The brand's colors and fonts. The darker shades carry small text (see the spec). */
+@theme {
+  --color-midnight: #073b4c;
+  --color-muted: #4a6872;
+  --color-page: #f0f4f5;
+  --color-column: #e3eaec;
+  --color-mist: #cdd8db;
+  --color-edge: #6b858e;
+  --color-green: #06d6a0;
+  --color-green-ink: #057a5c;
+  --color-marigold: #ffc145;
+  --color-amber-ink: #8a5a00;
+  --color-coral: #f78c6b;
+  --color-coral-ink: #b0452a;
+  --color-cerulean: #118ab2;
+  --color-cerulean-ink: #0d6e8f;
+  --color-raspberry: #ef476f;
+  --color-raspberry-ink: #c4274d;
+
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --animate-pop: pop 160ms ease-out;
+  @keyframes pop {
+    from { opacity: 0; scale: 0.97; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-page text-midnight font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cerulean-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), [role='button'], select, input[type='checkbox'] {
+    cursor: pointer;
+  }
+  input[type='checkbox'] {
+    accent-color: var(--color-midnight);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60;
+  }
+  .btn-primary { @apply bg-green hover:bg-[#05c291]; }
+  .btn-secondary { @apply bg-page hover:bg-column; }
+  .btn-danger { @apply bg-raspberry-ink text-white hover:bg-[#a81f40]; }
+  .icon-btn { @apply text-muted hover:bg-column hover:text-midnight inline-flex rounded-lg p-1.5; }
+  .field { @apply border-edge w-full rounded-xl border bg-white px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink; }
+  .panel { @apply rounded-2xl bg-white p-6; }
+  .link { @apply font-semibold underline decoration-mist underline-offset-4 hover:decoration-midnight; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
