@@ -1,6 +1,18 @@
-# Spec: the Accountable MVP
+# Spec: Accountable
 
-The requirements and design that deliver `docs/intent.md`, on the stack in `docs/TECH_STACK.md`. Requirement IDs (such as D4) are for the plan and the tests to refer to.
+What Accountable is and does today: the requirements and design of the whole product, on the stack in `docs/TECH_STACK.md`. Requirement IDs (such as D4) are for plans and tests to refer to. A change updates this file to match what it builds.
+
+## Problem
+
+A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies we deal with, who our contacts are, what's in the sales pipeline, what happened last with a customer or what needs doing next.
+
+## The product
+
+Accountable is a sales CRM for one person, running on their own computer, built to grow into a fuller business management system. It does the everyday CRM essentials well and looks sharp, modern and professional. The user is a salesperson who knows terms such as pipeline and stage but isn't technical: someone may help install it, and after that they run it alone.
+
+It has five sections: Dashboard, Organizations, Contacts, Deals and Pipeline. A lead is a contact with the Lead status, so there's no separate list of leads.
+
+Not included: sign-in, user accounts or several users; dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
 ## Requirements
 
@@ -135,7 +147,7 @@ Close and follow-up dates are plain dates; times are stored in UTC. Every table 
 
 ## Visual design
 
-Follows the brand skill. Light mode, for screens 1280 pixels wide and up.
+Follows the brand skill, which takes priority over any general design guidance. Light mode, for screens 1280 pixels wide and up.
 
 The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b-pipeline.html`, each with a screenshot. The headline figures, the funnel and the pipeline's stage headings are solid blocks of brand color. Where a mockup and this spec disagree, the spec wins.
 
@@ -174,19 +186,3 @@ The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b
 - The first field is ready to type in when a dialog opens, and Enter saves.
 - Motion is brief, explains a change (a card landing, a dialog opening), and is off when the computer asks for reduced motion.
 - Wording is plain and short, such as "Add deal", "Log activity" and "Mark as done".
-
-## Success criteria covered
-
-| Intent | Delivered by |
-|---|---|
-| 1. Starts with one command, with sample data | R1 to R3, C1 |
-| 2. Add, find, sort, edit, delete, keep | C2 to C6, O1, O2, T1, T2, D1, D3, R2 |
-| 3. Status filter and linked records | T2, T4, O3, D9 |
-| 4. Pipeline | P1 to P6, D2, D4 to D8 |
-| 5. Timelines and follow-ups | A1 to A4, D5, B4 |
-| 6. Dashboard figures | B1 to B7, D5 |
-| 7. Look | Visual design |
-| 8. Used end to end in a real browser | A check by hand before it's called done |
-| 9. A full working week | All of the above, tried by a person; R2 |
-| 10. Common tasks under 30 seconds | C3, D1, T3, A1, Using it |
-| 11. No training needed | C7, Using it, tried by a first-time user |
