@@ -20,3 +20,8 @@ Update `docs/STATUS.md` when you finish a piece of work. A change also updates `
 - `npm run check:quick`: the same without the end-to-end tests, for use while working
 - `npm run format`: fixes the formatting
 - `npm test`: all the unit and end-to-end tests. Unit test coverage must be at least 80%
+
+## Hooks
+
+- `lefthook.yml`: before each commit, formats the staged files, then runs lint, types and gitleaks. `npm install` sets it up
+- `.claude/settings.json` and `.claude/hooks/`, for Claude Code only: `npm run check:quick` runs at the end of each turn, and a failure is sent back once to fix. Edits to `.env` are blocked, as is any shell command that names it

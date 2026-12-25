@@ -1,0 +1,30 @@
+# The tests are left out to keep commits quick: `npm run check` runs them.
+glob_matcher: doublestar # so that *.ts means the root folder only
+
+pre-commit:
+  piped: true
+  jobs:
+    # The same files as `npm run format`
+    - name: format
+      group:
+        parallel: true
+        jobs:
+          - name: prettier
+            glob: ['frontend/**', 'e2e/**', '*.{js,ts}', 'package.json']
+            run: npx prettier --write --ignore-unknown {staged_files}
+            stage_fixed: true
+          - name: ruff
+            glob: 'backend/**/*.py'
+            run: uv run --frozen ruff format {staged_files}
+            stage_fixed: true
+    - name: checks
+      group:
+        parallel: true
+        jobs:
+          - name: lint
+            run: npm run check:lint
+          - name: types
+            run: npm run check:types
+          - name: gitleaks
+            run: gitleaks git . --staged --redact --no-banner --verbose
+            fail_text: 'A secret is staged, or gitleaks is not installed (https://github.com/gitleaks/gitleaks#installing)'

@@ -18,6 +18,8 @@ Needs Node.js 24 or later and [uv](https://docs.astral.sh/uv/). The end-to-end t
 
 The data is in `data/accountable.db`, created with sample data on first start.
 
+Each commit formats the staged files and runs lint, types and gitleaks first, through lefthook. If a clone from before this was added doesn't do so, run `npm install` again.
+
 ## Differences from the plan
 
 - **Keyboard dragging** uses its own rule (left/right for column, up/down for place), as dnd-kit's default didn't cross columns reliably.
