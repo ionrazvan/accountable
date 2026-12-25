@@ -12,7 +12,7 @@ Accountable is a sales CRM for one person, running on their own computer, built 
 
 It has five sections: Dashboard, Organizations, Contacts, Deals and Pipeline. A lead is a contact with the Lead status, so there's no separate list of leads.
 
-Not included: sign-in, user accounts or several users; dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
+Not included: sign-in, user accounts or several users; a layout for phones; following the computer's own dark mode setting; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
 ## Requirements
 
@@ -26,6 +26,7 @@ Not included: sign-in, user accounts or several users; dark mode or a layout for
 - **C6** Every change is saved at once, and is still there after a refresh and a restart.
 - **C7** Pages with nothing to show say so and offer the next step, such as "No contacts yet" with an add button. If a page can't load, or a change can't be saved, a plain message says so and offers to try again.
 - **C8** Money is in US dollars, such as `$12,500`, with cents only when there are some. Totals and charts are rounded to whole dollars. Dates look like `14 Mar 2026`. "Today" is the date on the computer.
+- **C9** A button at the top of the sidebar, on every page, switches between light and dark mode. The whole app changes at once, including charts, dialogs and messages, and nothing typed is lost. The app starts in light mode, remembers the choice after a refresh and a restart, and opens in the chosen mode without flashing the other one first.
 
 ### Organizations
 
@@ -109,7 +110,7 @@ The data is in `data/accountable.db`, which git ignores. An environment variable
 | Drag and drop | dnd-kit (`@dnd-kit/core` and `@dnd-kit/sortable`) |
 | Dialogs, menus and pickers | Radix UI |
 | Forms | React Hook Form |
-| Styling | Tailwind CSS, with the brand's colors and fonts as its theme |
+| Styling | Tailwind CSS, with the brand's colors and fonts as its theme. Every color is a token defined in one place, with a light and a dark value where they differ, and charts use the same tokens |
 | Icons | Lucide |
 | Fonts, bundled so they work offline | Fontsource |
 
@@ -128,6 +129,7 @@ Close and follow-up dates are plain dates; times are stored in UTC. Every table 
 - Money is stored in whole cents, so sums are exact. Expected revenue is added up first and rounded once.
 - `position` is a card's place in its column. A drop renumbers the column in the same transaction as the move.
 - `previous_close_date` holds the expected date while a deal is won or lost.
+- The choice of light or dark mode (C9) is kept in the browser's local storage, so it needs no API, and `npm run seed` and `npm run clear-data` leave it alone.
 
 ### API
 
@@ -147,23 +149,41 @@ Close and follow-up dates are plain dates; times are stored in UTC. Every table 
 
 ## Visual design
 
-Follows the brand skill, which takes priority over any general design guidance. Light mode, for screens 1280 pixels wide and up.
+Follows the brand skill, which takes priority over any general design guidance. Light and dark mode, for screens 1280 pixels wide and up.
 
-The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b-pipeline.html`, each with a screenshot. The headline figures, the funnel and the pipeline's stage headings are solid blocks of brand color. Where a mockup and this spec disagree, the spec wins.
+The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b-pipeline.html`, each with a screenshot. The headline figures, the funnel and the pipeline's stage headings are solid blocks of brand color. The mockups show light mode; dark mode has the same layout with the colors below. Where a mockup and this spec disagree, the spec wins.
 
 ### Layout
 
-- **Frame:** a white sidebar on the left with the Accountable name and the five sections, each with an icon. The rest is the `#F0F4F5` page background with white, rounded panels and no outlines.
+- **Frame:** a sidebar on the left, in the panel color, with the Accountable name and the five sections, each with an icon. Beside the name is a small icon button for the mode: a moon in light mode, a sun in dark. The rest is the page background with rounded panels and no outlines.
 - **Dashboard:** the page title with a short tagline in Instrument Serif, then the four headline figures in a row. Below them, the revenue line chart with follow-ups on its right. Last, the funnel as the centerpiece, with the deals won bar chart on its left and recent activity on its right. The funnel runs from New at the top to Won at the bottom, narrowing smoothly, and its width at each stage is the value that reached it. Stage names sit inside the funnel, over their color, so a section is never narrower than its name needs, even at $0. The exact value is always beside it. The two lists scroll inside their panels, so they never make a row taller.
 - **Tables:** one panel per page. Search and filters are on the left above the table, the add button on the right. The name links to the record. Numbers are right-aligned.
 - **Record pages:** the name, status or stage, and edit and delete at the top. Details and linked records are on the left, the timeline on the right with the form to log an activity above it.
-- **Pipeline:** the six columns share the full width and scroll separately. Cards are white on a slightly darker column. A dragged card lifts, and a gap shows where it will land.
+- **Pipeline:** the six columns share the full width and scroll separately. Cards are in the panel color, on a column a shade apart from the page. A dragged card lifts, and a gap shows where it will land.
 
 ### Type and color
 
 - Instrument Sans for headings and text, JetBrains Mono for money, figures and dates, and Instrument Serif for the dashboard's tagline only.
-- Text is Midnight `#073B4C`, with `#4A6872` for secondary text.
 - The main button on each page is Sea Green with Midnight text.
+
+These colors change with the mode:
+
+| Used for | Light mode | Dark mode |
+|---|---|---|
+| Page background | `#F0F4F5` | `#04232E` |
+| Panels, cards and the sidebar | White | Black |
+| Dialogs, pickers and chart tooltips | White | `#0B3442` |
+| Pipeline columns | `#E3EAEC` | `#0B3442` |
+| Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
+| Secondary text | `#4A6872` | `#9DB2B9` |
+| Won | Midnight `#073B4C`, white text | Sea Mist `#CDD8DB`, Midnight text |
+| Lost | Sea Mist `#CDD8DB`, Midnight text | `#4A6872`, white text |
+| Follow-ups due figure, messages and the selected contact filter | As Won | As Won |
+| Small raspberry text | `#C4274D` | `#FF8FA8` |
+| Small green, amber or coral text | `#057A5C`, `#8A5A00`, `#B0452A` | `#5CE6C0`, `#FFD27A`, `#FBB49E` |
+| Focus ring | `#0D6E8F` | Cerulean `#118AB2` |
+
+These are the same in both modes:
 
 | Used for | Color |
 |---|---|
@@ -171,18 +191,16 @@ The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b
 | Qualified (deal) | Marigold `#FFC145` |
 | Proposal | Coral `#F78C6B` |
 | Negotiation | Cerulean `#118AB2` |
-| Won | Midnight `#073B4C`, white text |
-| Lost | Sea Mist `#CDD8DB`, Midnight text |
 | Customer, Lead, Qualified (contact) | Sea Green, Marigold, Coral |
 | Late, overdue and delete | Raspberry `#EF476F` |
 
-- Raspberry is kept for things that need attention, so Won and Lost use the brand's ink colors.
-- Small white text sits on `#0D6E8F` in place of Cerulean and `#C4274D` in place of Raspberry. Small green, amber or coral text is `#057A5C`, `#8A5A00` or `#B0452A`.
+- Raspberry is kept for things that need attention, so Won and Lost use the brand's ink colors. They change in dark mode because Midnight nearly disappears on dark surfaces.
+- Text on Sea Green, Marigold and Coral is Midnight in both modes. Small white text sits on `#0D6E8F` in place of Cerulean and `#C4274D` in place of Raspberry.
 - Color never carries the meaning alone: stages, statuses, "Late" and "Overdue" always have their word. Charts show their values as text on the chart or on hover.
 
 ### Using it
 
-- Text has a contrast of at least 4.5:1. Everything works from the keyboard, with a visible focus ring.
+- Text has a contrast of at least 4.5:1 in both modes. Everything works from the keyboard, with a visible focus ring.
 - The first field is ready to type in when a dialog opens, and Enter saves.
 - Motion is brief, explains a change (a card landing, a dialog opening), and is off when the computer asks for reduced motion.
 - Wording is plain and short, such as "Add deal", "Log activity" and "Mark as done".
