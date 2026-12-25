@@ -54,7 +54,7 @@
   .btn-danger { @apply bg-raspberry-ink text-white hover:bg-[#a81f40]; }
   .icon-btn { @apply text-muted hover:bg-column hover:text-midnight inline-flex rounded-lg p-1.5; }
   .field { @apply border-edge w-full rounded-xl border bg-white px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink; }
-  .panel { @apply rounded-2xl bg-white p-6; }
+  .panel { @apply rounded-[17px] bg-white p-6; }
   .link { @apply font-semibold underline decoration-mist underline-offset-4 hover:decoration-midnight; }
   .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
 }

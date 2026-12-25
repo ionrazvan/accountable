@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { ApiError } from '../api';
 
 export function PageTitle({ children }: { children: ReactNode }) {
-  return <h1 className="text-[40px] leading-tight font-bold tracking-tight">{children}</h1>;
+  return <h1 className="text-[44px] leading-[1.05] font-bold tracking-[-0.04em]">{children}</h1>;
 }
 
 export function Empty({ title, hint, children }: { title: string; hint?: string; children?: ReactNode }) {

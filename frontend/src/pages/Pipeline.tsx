@@ -19,7 +19,7 @@ export function Pipeline() {
   const query = useDeals();
   const [adding, setAdding] = useState<Stage | null>(null);
   return (
-    <div className="flex h-[calc(100vh-76px)] min-h-[560px] flex-col">
+    <div className="flex h-[calc(100vh-48px)] min-h-[560px] flex-col">
       <Load query={query}>{(deals) => <Board deals={deals} onAdd={setAdding} />}</Load>
       {adding && <DealForm stage={adding} onClose={() => setAdding(null)} />}
     </div>
@@ -135,15 +135,15 @@ function Board({ deals, onAdd }: { deals: Deal[]; onAdd: (stage: Stage) => void 
 
   return (
     <>
-      <header className="mb-5 flex items-center gap-3">
+      <header className="mb-5 flex items-center gap-3.5">
         <div className="mr-auto"><PageTitle>Pipeline</PageTitle></div>
         {([['Open pipeline', open.value], ['Expected revenue', open.expected]] as const).map(([label, cents]) => (
-          <div key={label} className="flex items-baseline gap-3 rounded-2xl bg-white px-4 py-2.5">
+          <div key={label} className="flex items-baseline gap-3 rounded-[14px] bg-white px-[18px] py-[9px]">
             <span className="text-sm font-semibold">{label}</span>
             <b className="font-mono text-xl tracking-tighter">{wholeMoney(cents)}</b>
           </div>
         ))}
-        <button type="button" className="btn btn-primary py-3.5" onClick={() => onAdd('New')}>Add deal</button>
+        <button type="button" className="btn btn-primary rounded-[14px] px-5 py-[13px]" onClick={() => onAdd('New')}>Add deal</button>
       </header>
       {deals.length === 0 && (
         <p className="mb-3 rounded-2xl bg-white px-4 py-3 text-sm">No deals yet. Use "Add deal" to put your first one on the board.</p>
@@ -191,14 +191,14 @@ function Column({ stage, ids, byId, total, onAdd }: ColumnProps) {
   }
   return (
     <section ref={setNodeRef} aria-label={stage} className="bg-column flex min-h-0 flex-col rounded-[20px] p-1.5">
-      <div className={`rounded-2xl px-3.5 py-3 ${STAGE_COLOR[stage]}`}>
+      <div className={`rounded-[15px] px-3.5 py-[13px] ${STAGE_COLOR[stage]}`}>
         <h2 className="flex justify-between font-bold">{stage}<span className="font-mono text-sm" aria-label={`${total.count} deals`}>{total.count}</span></h2>
-        <p className="mt-2 font-mono text-xl font-bold tracking-tighter">{wholeMoney(total.value)}</p>
+        <p className="mt-2.5 font-mono text-[21px] font-bold tracking-tighter">{wholeMoney(total.value)}</p>
         <p className="text-[13px] font-medium">{wholeMoney(total.expected)} expected</p>
         <p className="min-h-5 text-[13px] font-medium">{!isOpen(stage) && `Last ${RECENT_DAYS} days`}</p>
       </div>
       <SortableContext items={drawn} strategy={verticalListSortingStrategy}>
-        <ul onScroll={onScroll} className="mt-1.5 flex min-h-16 flex-1 flex-col gap-1.5 overflow-y-auto rounded-2xl [scrollbar-width:thin]">
+        <ul onScroll={onScroll} className="mt-1.5 flex min-h-16 flex-1 flex-col gap-1.5 overflow-y-auto rounded-[14px] [scrollbar-width:none]">
           {drawn.map((id) => {
             const deal = byId.get(id);
             return deal && <Card key={id} deal={deal} />;
@@ -218,7 +218,7 @@ const Card = memo(function Card({ deal }: { deal: Deal }) {
   return (
     <li ref={setNodeRef} id={`card-${deal.id}`} style={{ transform: CSS.Translate.toString(transform), transition }}
       {...attributes} {...listeners}
-      className="shrink-0 rounded-2xl focus-visible:-outline-offset-3"
+      className="shrink-0 rounded-[14px] focus-visible:-outline-offset-3"
       onClick={() => navigate(`/deals/${deal.id}`)}
       onKeyDown={(event) => {
         if (event.key === 'Enter' && !isDragging) navigate(`/deals/${deal.id}`);
@@ -233,14 +233,14 @@ const Card = memo(function Card({ deal }: { deal: Deal }) {
 // Dragging redraws every card's wrapper; memo keeps their contents from being redrawn too.
 const CardFace = memo(function CardFace({ deal, lifted }: { deal: Deal; lifted?: boolean }) {
   return (
-    <article className={`rounded-2xl bg-white p-3 ${lifted ? 'rotate-2 cursor-grabbing shadow-xl' : ''}`}>
+    <article className={`rounded-[14px] bg-white px-[13px] pt-[13px] pb-3 ${lifted ? 'rotate-2 cursor-grabbing shadow-xl' : ''}`}>
       <h3 className="text-[15px] leading-snug font-bold break-words">{deal.name}</h3>
       <p className="text-muted truncate text-[13px]">{deal.organization_name}</p>
       <p className="mt-3 flex items-center justify-between">
         <b className="font-mono tracking-tight">{money(deal.value_cents)}</b>
         <span className="bg-page rounded-md px-1.5 py-0.5 text-[13px] font-semibold">{deal.probability}%</span>
       </p>
-      <p className="text-muted mt-1 flex min-h-5 items-center justify-between font-mono text-xs">
+      <p className="text-muted mt-[5px] flex min-h-5 items-center justify-between gap-1 whitespace-nowrap font-mono text-xs">
         {formatDate(deal.close_date)}
         {isLate(deal) && <span className="font-sans"><LateBadge /></span>}
       </p>

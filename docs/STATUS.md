@@ -32,3 +32,5 @@ The data is in `data/accountable.db`, created with sample data on first start.
 - Mac and Linux.
 - With the computer's network actually disconnected.
 - Success criteria 9 (a full working week), 10 (under 30 seconds, timed with a person) and 11 (a first-time user).
+
+The dashboard and pipeline were compared with the option B mockup and their sizes and spacing matched to its CSS. The pipeline icon still differs (lucide has no exact match).

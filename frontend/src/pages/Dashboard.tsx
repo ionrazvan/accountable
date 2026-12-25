@@ -26,7 +26,7 @@ function Figure({ label, value, color, children }: { label: string; value: strin
   return (
     <section aria-label={label} className={`flex min-h-[124px] flex-col rounded-2xl px-5 py-4 ${color}`}>
       <h2 className="font-semibold">{label}</h2>
-      <p className="mt-auto font-mono text-4xl leading-tight font-bold tracking-tighter">{value}</p>
+      <p className="mt-auto font-mono text-4xl leading-tight font-bold tracking-[-0.07em]">{value}</p>
       <p className="mt-1 text-[13px] font-medium">{children}</p>
     </section>
   );
@@ -43,10 +43,10 @@ function RevenueChart({ months }: { months: Month[] }) {
   const data = months.map((m) => ({ ...m, name: monthName(m.month), dollars: Math.round(m.value_cents / 100) }));
   return (
     <ResponsiveContainer>
-      <LineChart data={data} margin={{ top: 24, right: 34, left: 8 }}>
+      <LineChart data={data} margin={{ top: 24, right: 34 }}>
         <CartesianGrid vertical={false} stroke="#E3EAEC" />
-        <XAxis dataKey="name" {...AXIS} interval={0} />
-        <YAxis {...AXIS} width={72} tickFormatter={(v: number) => wholeMoney(v * 100)} />
+        <XAxis dataKey="name" {...AXIS} interval={0} tickMargin={8} />
+        <YAxis {...AXIS} width={60} tickFormatter={(v: number) => wholeMoney(v * 100)} />
         <Tooltip contentStyle={TOOLTIP} formatter={(v) => [wholeMoney(Number(v) * 100), 'Revenue won']} />
         <Line dataKey="dollars" stroke="#118AB2" strokeWidth={3} dot={{ r: 4, fill: '#118AB2', stroke: '#fff' }} activeDot={{ r: 6 }} isAnimationActive={false}>
           {/* This month's figure stands on the chart; the rest show on hover. */}
@@ -67,7 +67,7 @@ function DealsChart({ months }: { months: Month[] }) {
         <XAxis dataKey="name" {...AXIS} interval={0} tickFormatter={(name: string) => name[0]} />
         <Tooltip contentStyle={TOOLTIP} cursor={{ fill: '#F0F4F5' }} formatter={(v) => [String(v), 'Deals won']} />
         <Bar dataKey="count" fill="#F78C6B" radius={[5, 5, 0, 0]} isAnimationActive={false}>
-          <LabelList dataKey="count" position="top" className="fill-midnight font-mono text-xs font-semibold" />
+          <LabelList dataKey="count" position="top" fill="#073B4C" className=" font-mono text-xs font-semibold" />
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -79,8 +79,8 @@ function Content({ data, onAddDeal }: { data: Data; onAddDeal: () => void }) {
   return (
     <>
       <PageTitle>Dashboard</PageTitle>
-      <p className="mt-1 font-serif text-2xl">{tagline(data)}</p>
-      <div className="mt-6 mb-4 grid grid-cols-4 gap-4">
+      <p className="mt-1.5 font-serif text-2xl">{tagline(data)}</p>
+      <div className="mt-[26px] mb-4 grid grid-cols-4 gap-4">
         <Figure label="Revenue won this month" value={wholeMoney(won.value_cents)} color="bg-green">
           {plural(won.count, 'deal')}, {wholeMoney(last.value_cents)} last month
         </Figure>

@@ -26,13 +26,13 @@ export function FollowUps({ items }: { items: Activity[] }) {
     <div className={LIST}>
       <ul>
         {(all ? items : items.slice(0, FIRST_FOLLOW_UPS)).map((item) => (
-          <li key={item.id} className="flex items-start gap-3 py-2">
-            <input type="checkbox" className="mt-0.5 size-[18px] shrink-0" checked={false} aria-label={`Done: ${item.description}`} onChange={() => setDone(item.id, true)} />
+          <li key={item.id} className="flex items-center gap-3 py-1.5">
+            <input type="checkbox" className="size-[18px] shrink-0" checked={false} aria-label={`Done: ${item.description}`} onChange={() => setDone(item.id, true)} />
             <div className="min-w-0 flex-1">
-              <p className="text-[15px] leading-snug break-words">{item.description}</p>
+              <p className="text-[15px] leading-snug font-medium break-words">{item.description}</p>
               <Link to={linkTo(item)} className="text-muted text-[13px] hover:underline">{about(item)}</Link>
             </div>
-            <div className="flex shrink-0 flex-col items-end gap-1">
+            <div className="flex shrink-0 flex-col items-end justify-end gap-1 self-stretch">
               {item.follow_up_date! < day && <OverdueBadge />}
               {item.follow_up_date === day && <b className="text-[13px]">Today</b>}
               <time className="text-muted font-mono text-xs">{formatDate(item.follow_up_date)}</time>
@@ -41,7 +41,7 @@ export function FollowUps({ items }: { items: Activity[] }) {
         ))}
       </ul>
       {items.length > FIRST_FOLLOW_UPS && (
-        <button type="button" className="link py-1 text-sm" onClick={() => setAll(!all)}>
+        <button type="button" className="link sticky bottom-0 w-full bg-white py-1.5 text-left" onClick={() => setAll(!all)}>
           {all ? 'Show fewer' : `Show all ${items.length}`}
         </button>
       )}
@@ -60,7 +60,7 @@ export function RecentActivity({ items }: { items: Activity[] }) {
           <Link to={linkTo(item)} className="hover:bg-page flex gap-3 rounded-xl py-1.5">
             <ActivityIcon type={item.type} />
             <span className="min-w-0 flex-1">
-              <span className="line-clamp-2 text-sm leading-snug break-words">{item.description}</span>
+              <span className="line-clamp-2 text-[15px] leading-snug break-words">{item.description}</span>
               <span className="text-muted flex justify-between gap-2 text-xs">
                 <span className="truncate">{item.deal_name ?? item.contact_name}</span>
                 <time className="shrink-0 font-mono">{formatTime(item.happened_at)}</time>
