@@ -5,7 +5,12 @@ def descriptions(record):
 def test_newest_first(api):
     contact = api.add("contacts")
     for day in ("02", "03", "01"):
-        api.add("activities", contact_id=contact["id"], description=day, happened_at=f"2026-01-{day}T10:00:00Z")
+        api.add(
+            "activities",
+            contact_id=contact["id"],
+            description=day,
+            happened_at=f"2026-01-{day}T10:00:00Z",
+        )
     record = api.get(f"contacts/{contact['id']}")
     assert descriptions(record) == ["03", "02", "01"]
     assert record["timeline"][0]["happened_at"] == "2026-01-03T10:00:00+00:00"
@@ -28,7 +33,9 @@ def test_a_contacts_timeline_follows_the_deals_main_contact(api):
 
 def test_editing_marking_done_and_deleting(api):
     contact = api.add("contacts")
-    activity = api.add("activities", contact_id=contact["id"], description="Ring", follow_up_date="2026-01-01")
+    activity = api.add(
+        "activities", contact_id=contact["id"], description="Ring", follow_up_date="2026-01-01"
+    )
     path = f"activities/{activity['id']}"
     assert api.change(path, done=True)["done"] is True
     assert api.get("dashboard")["follow_ups"] == []

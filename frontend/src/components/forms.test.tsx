@@ -8,15 +8,32 @@ import { DealForm } from './DealForm';
 import { OrganizationForm } from './OrganizationForm';
 
 const organization: Organization = {
-  id: 1, name: 'Northwind', website: '', industry: 'Food', notes: '',
-  contact_count: 0, deal_count: 0, open_deal_count: 0, open_value_cents: 0,
+  id: 1,
+  name: 'Northwind',
+  website: '',
+  industry: 'Food',
+  notes: '',
+  contact_count: 0,
+  deal_count: 0,
+  open_deal_count: 0,
+  open_value_cents: 0,
 };
 const contact = (id: number, name: string, organization_id: number): Contact => ({
-  id, name, email: '', phone: '', job_title: '', organization_id, organization_name: null, status: 'Lead', deal_count: 0, activity_count: 0,
+  id,
+  name,
+  email: '',
+  phone: '',
+  job_title: '',
+  organization_id,
+  organization_name: null,
+  status: 'Lead',
+  deal_count: 0,
+  activity_count: 0,
 });
 const lists = (method: string, path: string): [number, unknown] => {
   if (method !== 'GET') return [200, {}];
-  if (path === 'organizations') return [200, [organization, { ...organization, id: 2, name: 'Calder' }]];
+  if (path === 'organizations')
+    return [200, [organization, { ...organization, id: 2, name: 'Calder' }]];
   return [200, [contact(1, 'Priya Nair', 1)]];
 };
 const save = () => userEvent.click(screen.getByRole('button', { name: 'Save' }));
@@ -31,13 +48,18 @@ it('requires a name, saying so beside the field', async () => {
 });
 
 it('shows the backend’s problem beside its field and keeps what was typed', async () => {
-  fakeBackend(() => [422, { message: 'Please check the highlighted fields.', errors: { website: 'Enter a web address' } }]);
+  fakeBackend(() => [
+    422,
+    { message: 'Please check the highlighted fields.', errors: { website: 'Enter a web address' } },
+  ]);
   const close = vi.fn();
   renderApp(<OrganizationForm onClose={close} />);
   await type('Name', 'Acme');
   await type('Website', 'nope');
   await save();
-  await waitFor(() => expect(screen.getByLabelText('Website')).toHaveAccessibleDescription('Enter a web address'));
+  await waitFor(() =>
+    expect(screen.getByLabelText('Website')).toHaveAccessibleDescription('Enter a web address'),
+  );
   expect(screen.getByLabelText('Name')).toHaveValue('Acme');
   expect(screen.getByLabelText('Website')).toHaveValue('nope');
   expect(close).not.toHaveBeenCalled();
@@ -80,12 +102,21 @@ it('sends only the changed fields', async () => {
   renderApp(<OrganizationForm organization={organization} onClose={() => {}} />);
   await type('Notes', 'Call first');
   await save();
-  await waitFor(() => expect(backend.saves()).toEqual([{ method: 'PATCH', path: 'organizations/1', body: { notes: 'Call first' } }]));
+  await waitFor(() =>
+    expect(backend.saves()).toEqual([
+      { method: 'PATCH', path: 'organizations/1', body: { notes: 'Call first' } },
+    ]),
+  );
 });
 
 it('leaves what a stage change fills in to the backend', async () => {
   const backend = fakeBackend(lists);
-  renderApp(<DealForm deal={deal(7, { stage: 'Proposal', probability: 30, close_date: '2026-09-01' })} onClose={() => {}} />);
+  renderApp(
+    <DealForm
+      deal={deal(7, { stage: 'Proposal', probability: 30, close_date: '2026-09-01' })}
+      onClose={() => {}}
+    />,
+  );
   await userEvent.selectOptions(screen.getByLabelText('Stage'), 'Won');
   expect(screen.getByLabelText('Probability (%)')).toHaveValue('100');
   expect(screen.getByLabelText('Closed on')).not.toHaveValue('2026-09-01');
@@ -100,7 +131,9 @@ it('sends a probability typed in with a stage change', async () => {
   await userEvent.clear(screen.getByLabelText('Probability (%)'));
   await type('Probability (%)', '45');
   await save();
-  await waitFor(() => expect(backend.saves()[0]?.body).toEqual({ stage: 'Proposal', probability: 45 }));
+  await waitFor(() =>
+    expect(backend.saves()[0]?.body).toEqual({ stage: 'Proposal', probability: 45 }),
+  );
 });
 
 async function choose(field: string, name: string) {
@@ -146,7 +179,13 @@ it('sends a probability and date typed back to their old values with a stage cha
   await userEvent.clear(screen.getByLabelText('Probability (%)'));
   await type('Probability (%)', '5');
   await save();
-  await waitFor(() => expect(backend.saves()[0]?.body).toEqual({ stage: 'Proposal', probability: 5, close_date: '2026-09-01' }));
+  await waitFor(() =>
+    expect(backend.saves()[0]?.body).toEqual({
+      stage: 'Proposal',
+      probability: 5,
+      close_date: '2026-09-01',
+    }),
+  );
 });
 
 it('logs each activity as happening now unless a time is typed', async () => {
@@ -167,7 +206,12 @@ it('saves again once a value the server refused is corrected', async () => {
   let refuse = true;
   const backend = fakeBackend((method) => {
     if (method === 'GET') return [200, []];
-    return refuse ? [422, { message: 'Please check the highlighted fields.', errors: { value_cents: 'Too large' } }] : [201, {}];
+    return refuse
+      ? [
+          422,
+          { message: 'Please check the highlighted fields.', errors: { value_cents: 'Too large' } },
+        ]
+      : [201, {}];
   });
   renderApp(<DealForm onClose={() => {}} />);
   await type('Name', 'Big one');

@@ -2,8 +2,15 @@ import { create, expect, test } from './app';
 
 test('links between records, back and refresh', async ({ page }) => {
   const organization = await create(page, 'organizations', { name: 'Vale Partners' });
-  const contact = await create(page, 'contacts', { name: 'Vic Lane', organization_id: organization.id });
-  await create(page, 'deals', { name: 'Vale audit', organization_id: organization.id, contact_id: contact.id });
+  const contact = await create(page, 'contacts', {
+    name: 'Vic Lane',
+    organization_id: organization.id,
+  });
+  await create(page, 'deals', {
+    name: 'Vale audit',
+    organization_id: organization.id,
+    contact_id: contact.id,
+  });
   const heading = page.getByRole('heading', { level: 1 });
   const main = page.getByRole('main');
 

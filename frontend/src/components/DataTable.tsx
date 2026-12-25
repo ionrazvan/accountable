@@ -1,8 +1,18 @@
 /** The table of organizations, contacts and deals: search, sort and pages, kept in the address (C2). */
 import {
-  columnFilteringFeature, createFilteredRowModel, createPaginatedRowModel, createSortedRowModel,
-  filterFn_includesString, globalFilteringFeature, rowPaginationFeature, rowSortingFeature,
-  sortFn_alphanumeric, sortFn_basic, tableFeatures, useTable, type ColumnDef,
+  columnFilteringFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  tableFeatures,
+  useTable,
+  type ColumnDef,
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, Pencil, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, type ReactNode } from 'react';
@@ -64,7 +74,16 @@ interface Props<T> {
   noMatch?: string;
 }
 
-export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onEdit, onDelete, filters, addButton, empty }: Props<T>) {
+export function DataTable<T extends { id: number }>({
+  rows,
+  columns,
+  nameOf,
+  onEdit,
+  onDelete,
+  filters,
+  addButton,
+  empty,
+}: Props<T>) {
   const [params, setView] = useViewParams();
   const search = params.get('q') ?? '';
   const sortId = params.get('sort') ?? '';
@@ -84,7 +103,10 @@ export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onE
       })),
     [columns],
   );
-  const sorting = useMemo(() => (sortId ? [{ id: sortId, desc: descending }] : []), [sortId, descending]);
+  const sorting = useMemo(
+    () => (sortId ? [{ id: sortId, desc: descending }] : []),
+    [sortId, descending],
+  );
   const pagination = useMemo(() => ({ pageIndex: page - 1, pageSize: PAGE_SIZE }), [page]);
 
   const table = useTable({
@@ -112,9 +134,19 @@ export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onE
     <div className="panel">
       <div className="mb-4 flex items-center gap-4">
         <div className="relative w-72">
-          <Search size={16} className="text-muted absolute top-1/2 left-3 -translate-y-1/2" aria-hidden />
-          <input type="search" aria-label="Search" placeholder="Search" value={search} className="field !pl-9"
-            onChange={(e) => setView({ q: e.target.value, page: '' })} />
+          <Search
+            size={16}
+            className="text-muted absolute top-1/2 left-3 -translate-y-1/2"
+            aria-hidden
+          />
+          <input
+            type="search"
+            aria-label="Search"
+            placeholder="Search"
+            value={search}
+            className="field !pl-9"
+            onChange={(e) => setView({ q: e.target.value, page: '' })}
+          />
         </div>
         {filters}
         <div className="ml-auto">{addButton}</div>
@@ -124,7 +156,13 @@ export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onE
         empty
       ) : found === 0 ? (
         <Empty title="Nothing matches" hint="Try other words or another filter.">
-          <button type="button" className="btn btn-secondary" onClick={() => setView({ q: '', status: '', page: '' })}>Show all</button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setView({ q: '', status: '', page: '' })}
+          >
+            Show all
+          </button>
         </Empty>
       ) : (
         <>
@@ -132,28 +170,62 @@ export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onE
             <thead>
               <tr>
                 {columns.map((column) => (
-                  <th key={column.id} scope="col" className={`px-3 py-2 ${column.numeric ? 'text-right' : ''}`}
-                    aria-sort={sortId === column.id ? (descending ? 'descending' : 'ascending') : undefined}>
-                    <button type="button" className={`text-muted hover:text-midnight inline-flex items-center gap-1 rounded font-semibold ${column.numeric ? 'flex-row-reverse' : ''}`} onClick={() => sortBy(column.id)}>
+                  <th
+                    key={column.id}
+                    scope="col"
+                    className={`px-3 py-2 ${column.numeric ? 'text-right' : ''}`}
+                    aria-sort={
+                      sortId === column.id ? (descending ? 'descending' : 'ascending') : undefined
+                    }
+                  >
+                    <button
+                      type="button"
+                      className={`text-muted hover:text-midnight inline-flex items-center gap-1 rounded font-semibold ${column.numeric ? 'flex-row-reverse' : ''}`}
+                      onClick={() => sortBy(column.id)}
+                    >
                       {column.header}
-                      {sortId === column.id && (descending ? <ArrowDown size={14} aria-hidden /> : <ArrowUp size={14} aria-hidden />)}
+                      {sortId === column.id &&
+                        (descending ? (
+                          <ArrowDown size={14} aria-hidden />
+                        ) : (
+                          <ArrowUp size={14} aria-hidden />
+                        ))}
                     </button>
                   </th>
                 ))}
-                <th scope="col"><span className="sr-only">Actions</span></th>
+                <th scope="col">
+                  <span className="sr-only">Actions</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               {table.getRowModel().rows.map(({ original: row }) => (
                 <tr key={row.id} className="even:bg-page/60 hover:bg-page">
                   {columns.map((column) => (
-                    <td key={column.id} className={`px-3 py-2.5 first:rounded-l-xl ${column.numeric ? 'text-right font-mono whitespace-nowrap' : 'break-words'}`}>
+                    <td
+                      key={column.id}
+                      className={`px-3 py-2.5 first:rounded-l-xl ${column.numeric ? 'text-right font-mono whitespace-nowrap' : 'break-words'}`}
+                    >
                       {column.cell ? column.cell(row) : column.value(row)}
                     </td>
                   ))}
                   <td className="w-20 rounded-r-xl px-2 text-right whitespace-nowrap">
-                    <button type="button" className="icon-btn" aria-label={`Edit ${nameOf(row)}`} onClick={() => onEdit(row)}><Pencil size={16} /></button>
-                    <button type="button" className="icon-btn" aria-label={`Delete ${nameOf(row)}`} onClick={() => onDelete(row)}><Trash2 size={16} /></button>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label={`Edit ${nameOf(row)}`}
+                      onClick={() => onEdit(row)}
+                    >
+                      <Pencil size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label={`Delete ${nameOf(row)}`}
+                      onClick={() => onDelete(row)}
+                    >
+                      <Trash2 size={16} />
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -163,9 +235,25 @@ export function DataTable<T extends { id: number }>({ rows, columns, nameOf, onE
             <span>{plural(found, 'record')}</span>
             {pages > 1 && (
               <div className="flex items-center gap-3">
-                <button type="button" className="btn btn-secondary" disabled={page <= 1} onClick={() => setView({ page: page > 2 ? String(page - 1) : '' })}>Previous</button>
-                <span>Page {page} of {pages}</span>
-                <button type="button" className="btn btn-secondary" disabled={page >= pages} onClick={() => setView({ page: String(page + 1) })}>Next</button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={page <= 1}
+                  onClick={() => setView({ page: page > 2 ? String(page - 1) : '' })}
+                >
+                  Previous
+                </button>
+                <span>
+                  Page {page} of {pages}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={page >= pages}
+                  onClick={() => setView({ page: String(page + 1) })}
+                >
+                  Next
+                </button>
               </div>
             )}
           </div>

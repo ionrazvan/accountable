@@ -1,6 +1,10 @@
 import { isOpen, type Stage } from './stages';
 
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const dollars = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
 const exact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -18,7 +22,8 @@ export function toCents(text: string): number | null {
 
 const pad = (number: number) => String(number).padStart(2, '0');
 /** A Date as the plain date it is on this computer: YYYY-MM-DD. */
-export const isoDay = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+export const isoDay = (date: Date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 export const today = () => isoDay(new Date());
 export function addDays(day: string, count: number): string {
   const [year, month, date] = day.split('-').map(Number);
@@ -46,7 +51,8 @@ export function formatTime(moment: string, now = new Date()): string {
 }
 
 /** A moment as a `datetime-local` input wants it. */
-export const toLocalInput = (date: Date) => `${isoDay(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+export const toLocalInput = (date: Date) =>
+  `${isoDay(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
 export const isLate = (deal: { stage: Stage; close_date: string | null }, day = today()) =>
   isOpen(deal.stage) && !!deal.close_date && deal.close_date < day;

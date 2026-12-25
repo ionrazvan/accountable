@@ -20,13 +20,27 @@ def conn(tmp_path):
 
 
 def add_deal(conn, stage, value, probability, close_date=None):
-    conn.execute(insert(deals).values(
-        name=stage, stage=stage, value_cents=value, probability=probability, close_date=close_date))
+    conn.execute(
+        insert(deals).values(
+            name=stage,
+            stage=stage,
+            value_cents=value,
+            probability=probability,
+            close_date=close_date,
+        )
+    )
 
 
 def add_activity(conn, description, hour, **values):
-    conn.execute(insert(activities).values(
-        deal_id=1, type="Note", description=description, happened_at=datetime(2026, 3, 1, hour), **values))
+    conn.execute(
+        insert(activities).values(
+            deal_id=1,
+            type="Note",
+            description=description,
+            happened_at=datetime(2026, 3, 1, hour),
+            **values,
+        )
+    )
 
 
 def test_every_figure(conn):
@@ -48,8 +62,19 @@ def test_every_figure(conn):
     # 50 + 300 + 900.3 + 2200.55 = 3450.85, rounded once
     assert result["expected_cents"] == 3451
     assert [m["month"] for m in result["months"]] == [
-        "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09",
-        "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03"]
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+    ]
     assert [m["value_cents"] for m in result["months"]] == [900] + [0] * 9 + [700, 500]
     assert [m["count"] for m in result["months"]] == [1] + [0] * 9 + [1, 1]
     assert [(s["stage"], s["value_cents"], s["count"]) for s in result["funnel"]] == [
@@ -73,9 +98,16 @@ def test_follow_ups_and_recent_activity(conn):
 
     result = dashboard(conn, TODAY)
 
-    assert [f["description"] for f in result["follow_ups"]] == ["long overdue", "overdue", "today", "later"]
+    assert [f["description"] for f in result["follow_ups"]] == [
+        "long overdue",
+        "overdue",
+        "today",
+        "later",
+    ]
     assert result["follow_ups_due"] == {"overdue": 2, "today": 1}
-    assert [a["description"] for a in result["recent"]] == [f"note {h}" for h in range(13, 5, -1)] + ["done", "long overdue"]
+    assert [a["description"] for a in result["recent"]] == [
+        f"note {h}" for h in range(13, 5, -1)
+    ] + ["done", "long overdue"]
 
 
 def test_an_empty_database(conn):

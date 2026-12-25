@@ -27,7 +27,14 @@ def save(old, **changes):
 
 
 def test_usual_probabilities():
-    assert PROBABILITY == {"New": 5, "Qualified": 15, "Proposal": 30, "Negotiation": 50, "Won": 100, "Lost": 0}
+    assert PROBABILITY == {
+        "New": 5,
+        "Qualified": 15,
+        "Proposal": 30,
+        "Negotiation": 50,
+        "Won": 100,
+        "Lost": 0,
+    }
 
 
 @pytest.mark.parametrize("stage", [s for s in STAGES if s != "Proposal"])
@@ -82,7 +89,9 @@ def test_a_new_deal_defaults_to_new():
 def test_a_probability_or_date_sent_with_the_stage_is_kept():
     saved, _ = save(deal(), stage="Negotiation", probability=80, close_date=date(2026, 9, 9))
     assert (saved["probability"], saved["close_date"]) == (80, date(2026, 9, 9))
-    assert save(deal(), stage="Won", close_date=date(2026, 6, 1))[0]["close_date"] == date(2026, 6, 1)
+    assert save(deal(), stage="Won", close_date=date(2026, 6, 1))[0]["close_date"] == date(
+        2026, 6, 1
+    )
     reopened, _ = save(deal("Won"), stage="New", close_date=date(2026, 7, 7))
     assert reopened["close_date"] == date(2026, 7, 7)
 
@@ -104,12 +113,15 @@ def test_a_closed_deals_probability_is_fixed(stage):
     assert save(deal(), stage=stage, probability=40)[0]["probability"] == PROBABILITY[stage]
 
 
-@pytest.mark.parametrize("old, changes", [
-    (deal("Won"), {"close_date": date(2026, 6, 16)}),
-    (deal(), {"stage": "Lost", "close_date": date(2026, 6, 16)}),
-    (None, {"stage": "Won", "close_date": date(2026, 6, 16)}),
-    (deal("Won"), {"close_date": None}),
-])
+@pytest.mark.parametrize(
+    "old, changes",
+    [
+        (deal("Won"), {"close_date": date(2026, 6, 16)}),
+        (deal(), {"stage": "Lost", "close_date": date(2026, 6, 16)}),
+        (None, {"stage": "Won", "close_date": date(2026, 6, 16)}),
+        (deal("Won"), {"close_date": None}),
+    ],
+)
 def test_a_closed_deal_needs_a_date_today_or_earlier(old, changes):
     with pytest.raises(FieldError) as error:
         apply_stage_rules(old, changes, TODAY)

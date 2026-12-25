@@ -21,7 +21,10 @@ export function totals(deals: Deal[]) {
 
 export function columns(deals: Deal[], today: string): Record<Stage, Deal[]> {
   const since = addDays(today, -RECENT_DAYS);
-  const result = Object.fromEntries(STAGES.map((stage) => [stage, [] as Deal[]])) as Record<Stage, Deal[]>;
+  const result = Object.fromEntries(STAGES.map((stage) => [stage, [] as Deal[]])) as Record<
+    Stage,
+    Deal[]
+  >;
   for (const deal of deals) {
     if (isOpen(deal.stage) || (deal.close_date ?? '') >= since) result[deal.stage].push(deal);
   }
@@ -30,7 +33,13 @@ export function columns(deals: Deal[], today: string): Record<Stage, Deal[]> {
 }
 
 /** All deals as they will be once a card is dropped below `afterId` (or at the top). */
-export function moveDeal(deals: Deal[], id: number, stage: Stage, afterId: number | null, today: string): Deal[] {
+export function moveDeal(
+  deals: Deal[],
+  id: number,
+  stage: Stage,
+  afterId: number | null,
+  today: string,
+): Deal[] {
   const moving = deals.find((deal) => deal.id === id);
   if (!moving) return deals;
   const column = deals.filter((deal) => deal.stage === stage && deal.id !== id).sort(boardOrder);

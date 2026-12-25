@@ -11,11 +11,10 @@ from urllib.parse import urlsplit
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
-from app.crm.stages import STAGES
+from app.crm.stages import Stage
 from app.crm.tables import now_utc
 
 Status = Literal["Lead", "Qualified", "Customer"]
-Stage = Literal[STAGES]
 ActivityType = Literal["Note", "Call", "Email"]
 
 
@@ -25,7 +24,7 @@ def required(label: str):
             raise ValueError(f"Enter {label}")
         return value
 
-    return Annotated[str, StringConstraints(strip_whitespace=True), AfterValidator(check)]
+    return AfterValidator(check)
 
 
 def check_website(value: str) -> str:
@@ -35,7 +34,7 @@ def check_website(value: str) -> str:
         value = f"https://{value}"
     try:
         parts = urlsplit(value)
-        parts.port  # raises if the port isn't a number
+        _ = parts.port  # raises if the port isn't a number
         valid = (
             parts.scheme.lower() in ("http", "https")
             and "." in (parts.hostname or "")
@@ -74,18 +73,18 @@ class Input(BaseModel):
 
 
 class Organization(Input):
-    name: required("a name")
+    name: Annotated[Text, required("a name")]
     website: Annotated[Text, AfterValidator(check_website)] = ""
     industry: Text = ""
     notes: Text = ""
 
 
 class OrganizationChanges(Organization):
-    name: required("a name") = ""
+    name: Annotated[Text, required("a name")] = ""
 
 
 class Contact(Input):
-    name: required("a name")
+    name: Annotated[Text, required("a name")]
     email: Annotated[Text, AfterValidator(check_email)] = ""
     phone: Text = ""
     job_title: Text = ""
@@ -95,11 +94,11 @@ class Contact(Input):
 
 
 class ContactChanges(Contact):
-    name: required("a name") = ""
+    name: Annotated[Text, required("a name")] = ""
 
 
 class Deal(Input):
-    name: required("a name")
+    name: Annotated[Text, required("a name")]
     organization_id: int | None = None
     organization_name: Text | None = None
     contact_id: int | None = None
@@ -110,7 +109,7 @@ class Deal(Input):
 
 
 class DealChanges(Deal):
-    name: required("a name") = ""
+    name: Annotated[Text, required("a name")] = ""
 
 
 class Move(Input):
@@ -122,7 +121,7 @@ class Activity(Input):
     contact_id: int | None = None
     deal_id: int | None = None
     type: ActivityType = "Note"
-    description: required("a description")
+    description: Annotated[Text, required("a description")]
     happened_at: Annotated[datetime, AfterValidator(check_happened_at)] | None = None
     follow_up_date: date | None = None
     done: bool = False
@@ -130,7 +129,7 @@ class Activity(Input):
 
 class ActivityChanges(Input):
     type: ActivityType = "Note"
-    description: required("a description") = ""
+    description: Annotated[Text, required("a description")] = ""
     happened_at: Annotated[datetime, AfterValidator(check_happened_at)] = datetime.min
     follow_up_date: date | None = None
     done: bool = False

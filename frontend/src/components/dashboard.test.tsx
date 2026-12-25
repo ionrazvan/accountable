@@ -5,7 +5,8 @@ import { activity, fakeBackend, renderApp } from '../test-utils';
 import { FollowUps, RecentActivity } from './DashboardLists';
 import { Funnel, funnelWidths } from './Funnel';
 
-const due = (count: number) => Array.from({ length: count }, (_, i) => activity(i + 1, { follow_up_date: '2026-01-01' }));
+const due = (count: number) =>
+  Array.from({ length: count }, (_, i) => activity(i + 1, { follow_up_date: '2026-01-01' }));
 
 it('shows the first 8 follow-ups, then the rest with "Show all"', async () => {
   fakeBackend(() => [200, {}]);
@@ -16,7 +17,10 @@ it('shows the first 8 follow-ups, then the rest with "Show all"', async () => {
 });
 
 it('lists the latest activities, each linking to its contact or deal', () => {
-  const items = [activity(1, { deal_id: 4, contact_id: null, deal_name: 'Refit' }), ...due(9).map((a) => ({ ...a, id: a.id + 1 }))];
+  const items = [
+    activity(1, { deal_id: 4, contact_id: null, deal_name: 'Refit' }),
+    ...due(9).map((a) => ({ ...a, id: a.id + 1 })),
+  ];
   renderApp(<RecentActivity items={items} />);
   const links = screen.getAllByRole('link');
   expect(links).toHaveLength(10);
@@ -30,7 +34,11 @@ it('sizes the funnel by value, never below the minimum', () => {
 });
 
 it('draws every stage at $0', () => {
-  const stages = (['New', 'Qualified', 'Proposal', 'Negotiation', 'Won'] as const).map((stage) => ({ stage, value_cents: 0, count: 0 }));
+  const stages = (['New', 'Qualified', 'Proposal', 'Negotiation', 'Won'] as const).map((stage) => ({
+    stage,
+    value_cents: 0,
+    count: 0,
+  }));
   const { container } = render(<Funnel stages={stages} />);
   expect(screen.getAllByText('$0')).toHaveLength(5);
   expect(container.innerHTML).not.toContain('NaN');

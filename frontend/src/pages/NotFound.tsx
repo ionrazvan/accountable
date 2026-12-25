@@ -5,7 +5,9 @@ export function NotFound() {
   return (
     <div className="panel">
       <Empty title="There's no page at this address">
-        <Link to="/" className="link">Go to the dashboard</Link>
+        <Link to="/" className="link">
+          Go to the dashboard
+        </Link>
       </Empty>
     </div>
   );

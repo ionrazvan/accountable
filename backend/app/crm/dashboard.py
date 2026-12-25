@@ -1,6 +1,7 @@
 """Everything the dashboard shows (B1 to B5)."""
 
 from datetime import date
+from typing import Any
 
 from fastapi import APIRouter
 from sqlalchemy import Connection, select
@@ -18,11 +19,15 @@ FUNNEL = STAGES[: STAGES.index("Won") + 1]
 
 
 def dashboard(conn: Connection, today: date) -> dict:
-    rows = conn.execute(select(deals.c["stage", "value_cents", "probability", "close_date"])).all()
+    rows = conn.execute(select(*deals.c["stage", "value_cents", "probability", "close_date"])).all()
 
     months = [months_back(today, back) for back in range(11, -1, -1)]
-    won_by_month = {month: {"month": month.strftime("%Y-%m"), "value_cents": 0, "count": 0} for month in months}
-    funnel = [{"stage": stage, "value_cents": 0, "count": 0} for stage in FUNNEL]
+    won_by_month: dict[date, dict[str, Any]] = {
+        month: {"month": month.strftime("%Y-%m"), "value_cents": 0, "count": 0} for month in months
+    }
+    funnel: list[dict[str, Any]] = [
+        {"stage": stage, "value_cents": 0, "count": 0} for stage in FUNNEL
+    ]
     open_value = open_count = weighted = 0
 
     for deal in rows:

@@ -130,7 +130,8 @@ export const makeQueryClient = () =>
       // 'always': the backend is on this computer, so losing the internet must not pause anything.
       queries: {
         networkMode: 'always',
-        retry: (failures, error) => failures < 3 && !(error instanceof ApiError && error.status >= 400 && error.status < 500),
+        retry: (failures, error) =>
+          failures < 3 && !(error instanceof ApiError && error.status >= 400 && error.status < 500),
       },
       mutations: { networkMode: 'always' },
     },
@@ -193,7 +194,9 @@ export function useMoveDeal() {
     },
     onError: (error, move) => {
       client.setQueryData(['deals'], savedDeals.get(client));
-      notify(`The deal couldn't be moved, so it's back where it was. ${error.message}`, () => start(move));
+      notify(`The deal couldn't be moved, so it's back where it was. ${error.message}`, () =>
+        start(move),
+      );
     },
     onSettled: () => {
       // While another move is waiting, the server's answer would undo it on screen.
@@ -206,7 +209,10 @@ export function useMoveDeal() {
     // With a move still waiting, what's on screen isn't saved yet.
     const current = client.getQueryData<Deal[]>(['deals']);
     if (current && !client.isMutating({ mutationKey: ['move'] })) savedDeals.set(client, current);
-    client.setQueryData<Deal[]>(['deals'], (deals) => deals && moveDeal(deals, move.id, move.stage, move.afterId, today()));
+    client.setQueryData<Deal[]>(
+      ['deals'],
+      (deals) => deals && moveDeal(deals, move.id, move.stage, move.afterId, today()),
+    );
     mutation.mutate(move);
   }
   return start;

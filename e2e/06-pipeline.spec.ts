@@ -1,9 +1,12 @@
 import { create, dialog, expect, row, save, test } from './app';
 import { card, column, drag, keyboardDrag, names } from './board';
 
-test('dragging by mouse and keyboard, with totals, probability and place kept', async ({ page }) => {
+test('dragging by mouse and keyboard, with totals, probability and place kept', async ({
+  page,
+}) => {
   // New deals go to the top, so these read C, B, A down the New column.
-  for (const name of ['Tor A', 'Tor B', 'Tor C']) await create(page, 'deals', { name, value_cents: 100_000 });
+  for (const name of ['Tor A', 'Tor B', 'Tor C'])
+    await create(page, 'deals', { name, value_cents: 100_000 });
   await page.goto('/pipeline');
   const newTotal = column(page, 'New').locator('p').first();
   const before = await newTotal.innerText();
@@ -31,7 +34,9 @@ test('dragging by mouse and keyboard, with totals, probability and place kept', 
   await card(page, 'Tor A').focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tor A');
-  await expect(page.getByRole('region', { name: 'Timeline' })).toContainText('Moved from New to Qualified');
+  await expect(page.getByRole('region', { name: 'Timeline' })).toContainText(
+    'Moved from New to Qualified',
+  );
 });
 
 test('adding from a column, and a late deal stands out everywhere', async ({ page }) => {
@@ -62,17 +67,28 @@ test('a card dropped below the others in its own column goes to the end', async 
   await expect.poll(() => names(page, 'Negotiation')).toEqual([...rest, first]);
 });
 
-test('a card dropped on the heading or button of a long column goes to its end', async ({ page }) => {
-  for (let i = 1; i <= 14; i++) await create(page, 'deals', { name: `Long ${i}`, stage: 'Proposal' });
+test('a card dropped on the heading or button of a long column goes to its end', async ({
+  page,
+}) => {
+  for (let i = 1; i <= 14; i++)
+    await create(page, 'deals', { name: `Long ${i}`, stage: 'Proposal' });
   for (const name of ['To heading', 'To button']) await create(page, 'deals', { name });
   const inProposal = async () => {
-    const deals: { name: string; stage: string; position: number }[] = await (await page.request.get('/api/deals')).json();
-    return deals.filter((d) => d.stage === 'Proposal').sort((a, b) => a.position - b.position).map((d) => d.name);
+    const deals: { name: string; stage: string; position: number }[] = await (
+      await page.request.get('/api/deals')
+    ).json();
+    return deals
+      .filter((d) => d.stage === 'Proposal')
+      .sort((a, b) => a.position - b.position)
+      .map((d) => d.name);
   };
   await page.goto('/pipeline');
 
   const proposal = column(page, 'Proposal');
-  for (const [name, target] of [['To heading', proposal.getByRole('heading', { level: 2 })], ['To button', proposal.getByRole('button', { name: 'Add deal to Proposal' })]] as const) {
+  for (const [name, target] of [
+    ['To heading', proposal.getByRole('heading', { level: 2 })],
+    ['To button', proposal.getByRole('button', { name: 'Add deal to Proposal' })],
+  ] as const) {
     const from = (await card(page, name).boundingBox())!;
     const to = (await target.boundingBox())!;
     await page.mouse.move(from.x + from.width / 2, from.y + 20);
@@ -86,7 +102,8 @@ test('a card dropped on the heading or button of a long column goes to its end',
 });
 
 test('every card of a long column is drawn on a window too tall to scroll it', async ({ page }) => {
-  for (let i = 1; i <= 14; i++) await create(page, 'deals', { name: `Tall ${i}`, stage: 'Qualified' });
+  for (let i = 1; i <= 14; i++)
+    await create(page, 'deals', { name: `Tall ${i}`, stage: 'Qualified' });
   const deals: { stage: string }[] = await (await page.request.get('/api/deals')).json();
   const expected = deals.filter((d) => d.stage === 'Qualified').length;
   await page.setViewportSize({ width: 1440, height: 3000 });

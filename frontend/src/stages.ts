@@ -1,5 +1,12 @@
 /** Stages and their usual probabilities, in board order. The backend decides; this previews. */
-export const PROBABILITY = { New: 5, Qualified: 15, Proposal: 30, Negotiation: 50, Won: 100, Lost: 0 } as const;
+export const PROBABILITY = {
+  New: 5,
+  Qualified: 15,
+  Proposal: 30,
+  Negotiation: 50,
+  Won: 100,
+  Lost: 0,
+} as const;
 
 export type Stage = keyof typeof PROBABILITY;
 export const STAGES = Object.keys(PROBABILITY) as Stage[];

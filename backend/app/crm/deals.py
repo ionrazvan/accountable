@@ -6,7 +6,7 @@ from sqlalchemy import Connection, bindparam, delete, func, insert, select, upda
 from app.crm import activities, models, organizations
 from app.crm.stages import apply_stage_rules
 from app.crm.tables import activities as activity_table
-from app.crm.tables import contacts, deals, now_utc
+from app.crm.tables import contacts, deals, insert_row, now_utc
 from app.crm.tables import organizations as organization_table
 from app.db import Conn, find
 from app.errors import FieldError, NotFound
@@ -18,8 +18,8 @@ def list_deals(conn: Connection, *where) -> list[dict]:
     """Deals in board order: by their place in the column, newest first where places tie."""
     query = (
         select(
-            deals.c["id", "name", "organization_id", "contact_id", "stage"],
-            deals.c["value_cents", "probability", "close_date", "previous_close_date", "position"],
+            *deals.c["id", "name", "organization_id", "contact_id", "stage"],
+            *deals.c["value_cents", "probability", "close_date", "previous_close_date", "position"],
             organization_table.c.name.label("organization_name"),
             contacts.c.name.label("contact_name"),
             select(func.count())
@@ -27,7 +27,11 @@ def list_deals(conn: Connection, *where) -> list[dict]:
             .scalar_subquery()
             .label("activity_count"),
         )
-        .select_from(deals.outerjoin(organization_table).outerjoin(contacts, deals.c.contact_id == contacts.c.id))
+        .select_from(
+            deals.outerjoin(organization_table).outerjoin(
+                contacts, deals.c.contact_id == contacts.c.id
+            )
+        )
         .where(*where)
         .order_by(deals.c.position, deals.c.id.desc())
     )
@@ -60,7 +64,7 @@ def save_deal(conn: Connection, old, changes: dict, today: date) -> int:
         values["position"] = top_of_column(conn, values["stage"])
 
     if old is None:
-        deal_id = conn.execute(insert(deals).values(values)).inserted_primary_key[0]
+        deal_id = insert_row(conn, deals, values)
     else:
         deal_id = old["id"]
         conn.execute(update(deals).where(deals.c.id == deal_id).values(values))
@@ -68,7 +72,10 @@ def save_deal(conn: Connection, old, changes: dict, today: date) -> int:
     if outcome.moved:
         conn.execute(
             insert(activity_table).values(
-                deal_id=deal_id, type="Stage change", description=outcome.moved, happened_at=now_utc()
+                deal_id=deal_id,
+                type="Stage change",
+                description=outcome.moved,
+                happened_at=now_utc(),
             )
         )
     contact_id = values.get("contact_id", old["contact_id"] if old else None)
@@ -77,7 +84,9 @@ def save_deal(conn: Connection, old, changes: dict, today: date) -> int:
     return deal_id
 
 
-def move_deal(conn: Connection, deal_id: int, stage: str, after_id: int | None, today: date) -> None:
+def move_deal(
+    conn: Connection, deal_id: int, stage: str, after_id: int | None, today: date
+) -> None:
     """Drop a card below another one (or at the top) and renumber the whole column."""
     old = find(conn, deals, deal_id)
     if not old:
@@ -89,7 +98,9 @@ def move_deal(conn: Connection, deal_id: int, stage: str, after_id: int | None, 
     ids.insert(0 if after_id is None else ids.index(after_id) + 1, deal_id)
 
     save_deal(conn, old, {"stage": stage}, today)
-    renumber = update(deals).where(deals.c.id == bindparam("deal")).values(position=bindparam("place"))
+    renumber = (
+        update(deals).where(deals.c.id == bindparam("deal")).values(position=bindparam("place"))
+    )
     conn.execute(renumber, [{"deal": each, "place": place} for place, each in enumerate(ids)])
 
 

@@ -6,6 +6,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     Column,
+    Connection,
     Date,
     DateTime,
     ForeignKey,
@@ -13,6 +14,7 @@ from sqlalchemy import (
     MetaData,
     Table,
     Text,
+    insert,
 )
 
 metadata = MetaData()
@@ -21,6 +23,13 @@ metadata = MetaData()
 def now_utc() -> datetime:
     """UTC without a time zone, which is how SQLite gets it back."""
     return datetime.now(UTC).replace(tzinfo=None)
+
+
+def insert_row(conn: Connection, table: Table, values: dict) -> int:
+    """Add one record and return its id."""
+    key = conn.execute(insert(table).values(values)).inserted_primary_key
+    assert key is not None  # only an insert of many rows has none
+    return key[0]
 
 
 def table(name: str, *columns) -> Table:

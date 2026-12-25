@@ -47,9 +47,9 @@ def create_app(path: Path | None = None) -> FastAPI:
 
     app = FastAPI(title="Accountable", lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
-    app.add_exception_handler(RequestValidationError, on_invalid_input)
-    app.add_exception_handler(FieldError, on_field_error)
-    app.add_exception_handler(NotFound, on_not_found)
+    app.exception_handler(RequestValidationError)(on_invalid_input)
+    app.exception_handler(FieldError)(on_field_error)
+    app.exception_handler(NotFound)(on_not_found)
     for area in (organizations, contacts, deals, activities, dashboard):
         app.include_router(area.router, prefix="/api")
     return app

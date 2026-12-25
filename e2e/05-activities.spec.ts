@@ -22,7 +22,9 @@ test('a call with a follow-up, from logging to deleting', async ({ page }) => {
   await section(page, 'Dashboard').click();
   const followUps = page.getByRole('region', { name: 'Follow-ups', exact: true }).last();
   await expect(followUps).toContainText('Agreed the fence height');
-  await expect(page.getByRole('region', { name: 'Recent activity' })).toContainText('Agreed the fence height');
+  await expect(page.getByRole('region', { name: 'Recent activity' })).toContainText(
+    'Agreed the fence height',
+  );
   await followUps.getByRole('checkbox', { name: 'Done: Agreed the fence height' }).click();
   await expect(followUps).not.toContainText('Agreed the fence height');
 

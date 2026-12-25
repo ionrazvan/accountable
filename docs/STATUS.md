@@ -4,13 +4,15 @@ The MVP is built: all seven phases of `docs/plan.md`.
 
 ## Running it
 
-Needs Node.js 24 or later and [uv](https://docs.astral.sh/uv/). The end-to-end tests also need Google Chrome.
+Needs Node.js 24 or later and [uv](https://docs.astral.sh/uv/). The end-to-end tests also need Google Chrome, and the checks need [gitleaks](https://github.com/gitleaks/gitleaks#installing).
 
 | Command | What it does |
 |---|---|
 | `npm install` | One-time install, including the Python packages |
 | `npm run dev` | Starts the app and opens it at http://127.0.0.1:5173. Ctrl+C stops it |
 | `npm test` | All tests. They use their own database and ports, and can run while the app does |
+| `npm run check` | Formatting, lint, types, a scan for secrets and all the tests. `npm run check:quick` leaves out the end-to-end tests |
+| `npm run format` | Fixes the formatting |
 | `npm run seed` | Replaces everything with fresh sample data (asks first; `npm run seed -- --yes` doesn't) |
 | `npm run clear-data` | Deletes everything and leaves the app empty (asks first) |
 

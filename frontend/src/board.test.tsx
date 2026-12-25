@@ -6,8 +6,14 @@ import { columns, moveDeal, totals } from './board';
 import { deal, fakeBackend } from './test-utils';
 
 const TODAY = '2026-06-15';
-const order = (deals: Deal[], stage: Deal['stage']) => columns(deals, TODAY)[stage].map((d) => d.id);
-const deals = [deal(1), deal(2), deal(3), deal(4, { stage: 'Proposal', probability: 30, value_cents: 5000 })];
+const order = (deals: Deal[], stage: Deal['stage']) =>
+  columns(deals, TODAY)[stage].map((d) => d.id);
+const deals = [
+  deal(1),
+  deal(2),
+  deal(3),
+  deal(4, { stage: 'Proposal', probability: 30, value_cents: 5000 }),
+];
 
 describe('after a move', () => {
   it('has the new order', () => {
@@ -27,8 +33,15 @@ describe('after a move', () => {
   it('closes and reopens with the right dates', () => {
     const start = [deal(1, { close_date: '2026-09-01' })];
     const won = moveDeal(start, 1, 'Won', null, TODAY);
-    expect(won[0]).toMatchObject({ probability: 100, close_date: TODAY, previous_close_date: '2026-09-01' });
-    expect(moveDeal(won, 1, 'Qualified', null, TODAY)[0]).toMatchObject({ close_date: '2026-09-01', previous_close_date: null });
+    expect(won[0]).toMatchObject({
+      probability: 100,
+      close_date: TODAY,
+      previous_close_date: '2026-09-01',
+    });
+    expect(moveDeal(won, 1, 'Qualified', null, TODAY)[0]).toMatchObject({
+      close_date: '2026-09-01',
+      previous_close_date: null,
+    });
   });
 });
 
@@ -55,7 +68,11 @@ it('puts the card back when saving fails', async () => {
     move = useMoveDeal();
     return null;
   }
-  render(<QueryClientProvider client={client}><Probe /></QueryClientProvider>);
+  render(
+    <QueryClientProvider client={client}>
+      <Probe />
+    </QueryClientProvider>,
+  );
 
   act(() => move({ id: 3, stage: 'New', afterId: null }));
   expect(order(client.getQueryData(['deals'])!, 'New')).toEqual([3, 1, 2]);
@@ -73,7 +90,11 @@ it('puts cards back where they were saved when two quick moves fail', async () =
     move = useMoveDeal();
     return null;
   }
-  render(<QueryClientProvider client={client}><Probe /></QueryClientProvider>);
+  render(
+    <QueryClientProvider client={client}>
+      <Probe />
+    </QueryClientProvider>,
+  );
 
   act(() => {
     move({ id: 3, stage: 'New', afterId: null });

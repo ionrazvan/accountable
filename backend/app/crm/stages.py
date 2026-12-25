@@ -2,11 +2,14 @@
 
 from dataclasses import dataclass
 from datetime import date
+from typing import Literal
 
 from app.errors import FieldError
 
+Stage = Literal["New", "Qualified", "Proposal", "Negotiation", "Won", "Lost"]
+
 # Each stage's usual probability of close, in board order.
-PROBABILITY = {
+PROBABILITY: dict[Stage, int] = {
     "New": 5,
     "Qualified": 15,
     "Proposal": 30,

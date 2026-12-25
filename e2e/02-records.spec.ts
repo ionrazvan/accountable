@@ -19,7 +19,10 @@ test('an organization can be added, found, sorted, edited and deleted', async ({
   await page.getByRole('button', { name: 'Name', exact: true }).click();
   await expect(page.getByRole('row').nth(1)).toContainText('Zephyr Works');
 
-  const id = (await row(page, 'Zephyr Works').getByRole('link').first().getAttribute('href'))!.split('/')[2];
+  const id = (await row(page, 'Zephyr Works')
+    .getByRole('link')
+    .first()
+    .getAttribute('href'))!.split('/')[2];
   await create(page, 'contacts', { name: 'Zed Person', organization_id: Number(id) });
   await create(page, 'deals', { name: 'Zed Deal', organization_id: Number(id) });
   await page.reload();
@@ -31,7 +34,9 @@ test('an organization can be added, found, sorted, edited and deleted', async ({
   await expect(row(page, 'Zephyr Works')).toContainText('Zymurgy');
 
   await page.getByRole('button', { name: 'Delete Zephyr Works' }).click();
-  await expect(page.getByRole('alertdialog')).toContainText('Its 1 contact and 1 deal will be kept, with no organization.');
+  await expect(page.getByRole('alertdialog')).toContainText(
+    'Its 1 contact and 1 deal will be kept, with no organization.',
+  );
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
   await expect(row(page, 'Zephyr Works')).toHaveCount(0);
 
@@ -76,7 +81,10 @@ test.describe('contacts', () => {
 });
 
 test('a deal can be added, found, sorted, edited and deleted', async ({ page }) => {
-  const contact = await create(page, 'contacts', { name: 'Xavi Stone', organization_name: 'Xylem Ltd' });
+  const contact = await create(page, 'contacts', {
+    name: 'Xavi Stone',
+    organization_name: 'Xylem Ltd',
+  });
   await page.goto('/deals');
   await page.getByRole('button', { name: 'Add deal' }).click();
   await dialog(page).getByLabel('Name').fill('Xylem rollout');

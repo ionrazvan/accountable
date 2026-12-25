@@ -2,7 +2,6 @@ import sqlite3
 from datetime import date
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.exc import OperationalError
 
@@ -90,13 +89,17 @@ def test_the_sample_data_covers_what_it_should(tmp_path, today):
     assert len([a for a in found_activities if a["type"] != "Stage change"]) == 200
 
     won = [d for d in found_deals if d["stage"] == "Won"]
-    assert {d["close_date"].replace(day=1) for d in won} >= {months_back(today, n) for n in range(12)}
+    assert {d["close_date"].replace(day=1) for d in won} >= {
+        months_back(today, n) for n in range(12)
+    }
     assert all(d["close_date"] <= today for d in found_deals if d["stage"] not in OPEN)
     open_dates = [d["close_date"] for d in found_deals if d["stage"] in OPEN]
     assert 1 <= sum(day < today for day in open_dates) <= 5
     assert any(day > today for day in open_dates)
 
-    follow_ups = [a["follow_up_date"] for a in found_activities if a["follow_up_date"] and not a["done"]]
+    follow_ups = [
+        a["follow_up_date"] for a in found_activities if a["follow_up_date"] and not a["done"]
+    ]
     assert any(day < today for day in follow_ups) and any(day > today for day in follow_ups)
 
     assert all(o["website"].endswith(".example.com") for o in rows["organizations"])
@@ -112,9 +115,13 @@ def test_the_sample_names_are_all_different():
 def test_foreign_keys_are_on_and_writers_take_turns(tmp_path):
     path = tmp_path / "locked.db"
     engine = open_database(path)
-    other = create_engine(f"sqlite:///{path}", connect_args={"timeout": 0, "isolation_level": "IMMEDIATE"})
+    other = create_engine(
+        f"sqlite:///{path}", connect_args={"timeout": 0, "isolation_level": "IMMEDIATE"}
+    )
     with engine.begin() as conn:
-        assert conn.connection.dbapi_connection.getconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY)
+        dbapi_connection = conn.connection.dbapi_connection
+        assert dbapi_connection is not None
+        assert dbapi_connection.getconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY)
         lock(conn)  # before anything is read, so nothing can change between a read and a write
         with pytest.raises(OperationalError, match="locked"), other.begin() as second:
             lock(second)

@@ -5,17 +5,27 @@ import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const DATABASE = join(tmpdir(), 'accountable-e2e.db');
-const PYTHON = join('.venv', ...(process.platform === 'win32' ? ['Scripts', 'python.exe'] : ['bin', 'python']));
-const ENV = { ...process.env, ACCOUNTABLE_DB: DATABASE };
+const PYTHON = join(
+  '.venv',
+  ...(process.platform === 'win32' ? ['Scripts', 'python.exe'] : ['bin', 'python']),
+);
 const API = 'http://127.0.0.1:8001';
 
 class Backend {
   private process?: ChildProcess;
+  private env: NodeJS.ProcessEnv;
+
+  constructor(database: string) {
+    this.env = { ...process.env, ACCOUNTABLE_DB: database };
+  }
 
   async start() {
     if (await this.answers()) throw new Error('Port 8001 is already in use');
-    this.process = spawn(PYTHON, ['-m', 'uvicorn', '--app-dir', 'backend', 'app.main:app', '--port', '8001'], { env: ENV, stdio: 'ignore' });
+    this.process = spawn(
+      PYTHON,
+      ['-m', 'uvicorn', '--app-dir', 'backend', 'app.main:app', '--port', '8001'],
+      { env: this.env, stdio: 'ignore' },
+    );
     await expect.poll(() => this.answers(), { timeout: 30_000 }).toBe(true);
   }
 
@@ -26,33 +36,45 @@ class Backend {
 
   /** `npm run seed` or `npm run clear-data`, on the tests' database. */
   command(name: 'seed' | 'clear-data') {
-    execFileSync(join('..', PYTHON), ['-m', 'app.manage', name, '--yes'], { cwd: 'backend', env: ENV });
+    execFileSync(join('..', PYTHON), ['-m', 'app.manage', name, '--yes'], {
+      cwd: 'backend',
+      env: this.env,
+    });
   }
 
   private answers() {
-    return fetch(`${API}/api/deals`).then(() => true, () => false);
+    return fetch(`${API}/api/deals`).then(
+      () => true,
+      () => false,
+    );
   }
 }
 
-export const test = base.extend<{ allowedErrors: RegExp[]; consoleCheck: void }, { backend: Backend }>({
+export const test = base.extend<
+  { allowedErrors: RegExp[]; consoleCheck: void },
+  { database: string; backend: Backend }
+>({
+  database: [join(tmpdir(), 'accountable-e2e.db'), { option: true, scope: 'worker' }],
   backend: [
-    async ({}, use) => {
-      rmSync(DATABASE, { force: true });
-      const backend = new Backend();
+    async ({ database }, use) => {
+      rmSync(database, { force: true });
+      const backend = new Backend(database);
       await backend.start();
       await use(backend);
       await backend.stop();
     },
     { scope: 'worker', auto: true },
   ],
-  allowedErrors: async ({}, use) => use([]),
+  allowedErrors: [[], { option: true }],
   consoleCheck: [
     async ({ page, allowedErrors }, use) => {
       const errors: string[] = [];
       page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
       page.on('pageerror', (error) => errors.push(error.message));
       await use();
-      expect(errors.filter((text) => !allowedErrors.some((pattern) => pattern.test(text)))).toEqual([]);
+      expect(errors.filter((text) => !allowedErrors.some((pattern) => pattern.test(text)))).toEqual(
+        [],
+      );
     },
     { auto: true },
   ],
@@ -67,7 +89,8 @@ export async function create(page: Page, kind: string, data: object) {
   return response.json();
 }
 
-export const section = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name });
+export const section = (page: Page, name: string) =>
+  page.getByRole('navigation').getByRole('link', { name });
 export const dialog = (page: Page) => page.getByRole('dialog');
 export const row = (page: Page, text: string) => page.getByRole('row').filter({ hasText: text });
 

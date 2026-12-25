@@ -25,7 +25,10 @@
 
   --animate-pop: pop 160ms ease-out;
   @keyframes pop {
-    from { opacity: 0; scale: 0.97; }
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
   }
 }
 
@@ -37,7 +40,10 @@
     outline: 3px solid var(--color-cerulean-ink);
     outline-offset: 2px;
   }
-  button:not(:disabled), [role='button'], select, input[type='checkbox'] {
+  button:not(:disabled),
+  [role='button'],
+  select,
+  input[type='checkbox'] {
     cursor: pointer;
   }
   input[type='checkbox'] {
@@ -49,18 +55,36 @@
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60;
   }
-  .btn-primary { @apply bg-green hover:bg-[#05c291]; }
-  .btn-secondary { @apply bg-page hover:bg-column; }
-  .btn-danger { @apply bg-raspberry-ink text-white hover:bg-[#a81f40]; }
-  .icon-btn { @apply text-muted hover:bg-column hover:text-midnight inline-flex rounded-lg p-1.5; }
-  .field { @apply border-edge w-full rounded-xl border bg-white px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink; }
-  .panel { @apply rounded-[17px] bg-white p-6; }
-  .link { @apply font-semibold underline decoration-mist underline-offset-4 hover:decoration-midnight; }
-  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap; }
+  .btn-primary {
+    @apply bg-green hover:bg-[#05c291];
+  }
+  .btn-secondary {
+    @apply bg-page hover:bg-column;
+  }
+  .btn-danger {
+    @apply bg-raspberry-ink text-white hover:bg-[#a81f40];
+  }
+  .icon-btn {
+    @apply text-muted hover:bg-column hover:text-midnight inline-flex rounded-lg p-1.5;
+  }
+  .field {
+    @apply border-edge w-full rounded-xl border bg-white px-3 py-2 text-sm aria-[invalid=true]:border-raspberry-ink;
+  }
+  .panel {
+    @apply rounded-[17px] bg-white p-6;
+  }
+  .link {
+    @apply font-semibold underline decoration-mist underline-offset-4 hover:decoration-midnight;
+  }
+  .badge {
+    @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

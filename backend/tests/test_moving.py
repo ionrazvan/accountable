@@ -24,27 +24,36 @@ def test_new_deals_go_to_the_top(api, board):
     assert column(api, "New") == ["A", "B", "C"]
 
 
-@pytest.mark.parametrize("card, after, expected", [
-    ("C", None, ["C", "A", "B"]),
-    ("C", "A", ["A", "C", "B"]),
-    ("A", "C", ["B", "C", "A"]),
-])
+@pytest.mark.parametrize(
+    "card, after, expected",
+    [
+        ("C", None, ["C", "A", "B"]),
+        ("C", "A", ["A", "C", "B"]),
+        ("A", "C", ["B", "C", "A"]),
+    ],
+)
 def test_moving_within_a_column(api, board, card, after, expected):
     moved = move(api, board[card], "New", board[after] if after else None)
     assert column(api, "New") == expected
     assert moved["timeline"] == []
 
 
-@pytest.mark.parametrize("after, expected", [
-    (None, ["X", "A", "B", "C"]),
-    ("A", ["A", "X", "B", "C"]),
-    ("C", ["A", "B", "C", "X"]),
-])
+@pytest.mark.parametrize(
+    "after, expected",
+    [
+        (None, ["X", "A", "B", "C"]),
+        ("A", ["A", "X", "B", "C"]),
+        ("C", ["A", "B", "C", "X"]),
+    ],
+)
 def test_moving_between_columns(api, board, after, expected):
     other = api.add("deals", name="X", stage="Qualified")
     moved = move(api, other, "New", board[after] if after else None)
     assert column(api, "New") == expected
-    assert (moved["probability"], moved["timeline"][0]["description"]) == (5, "Moved from Qualified to New")
+    assert (moved["probability"], moved["timeline"][0]["description"]) == (
+        5,
+        "Moved from Qualified to New",
+    )
 
 
 def test_moving_into_an_empty_column(api, board):

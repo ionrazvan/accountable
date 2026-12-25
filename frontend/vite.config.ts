@@ -18,5 +18,19 @@ export default defineConfig({
     proxy: { '/api': { target: `http://127.0.0.1:${apiPort}`, changeOrigin: false } },
   },
   build: { chunkSizeWarningLimit: 1500 },
-  test: { environment: 'jsdom', setupFiles: './src/test-setup.ts', testTimeout: 20000 },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/test-setup.ts',
+    testTimeout: 20000,
+    // Started from `e:\` rather than `E:\`, Windows makes Node load Vitest twice, and jest-dom would
+    // add its matchers to the wrong copy. Inlined, it gets the one the tests use.
+    server: { deps: { inline: ['@testing-library/jest-dom'] } },
+    coverage: {
+      // Every source file counts, including those no test loads.
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test-*.{ts,tsx}'],
+      reporter: ['text'],
+      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
+    },
+  },
 });

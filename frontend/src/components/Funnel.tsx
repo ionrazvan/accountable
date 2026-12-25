@@ -6,7 +6,11 @@ import { plural, wholeMoney } from '../format';
 /** Wide enough for the longest stage name, so no section is narrower than its name needs. */
 export const MIN_WIDTH = 130;
 const FILL: Record<string, string> = {
-  New: '#06D6A0', Qualified: '#FFC145', Proposal: '#F78C6B', Negotiation: '#0D6E8F', Won: '#073B4C',
+  New: '#06D6A0',
+  Qualified: '#FFC145',
+  Proposal: '#F78C6B',
+  Negotiation: '#0D6E8F',
+  Won: '#073B4C',
 };
 
 /** The width at the top of each stage: its share of the first stage's value, but never below the minimum. */
@@ -42,31 +46,56 @@ export function Funnel({ stages }: { stages: FunnelStage[] }) {
   }, []);
 
   const row = size.height / stages.length;
-  const paths = sections(funnelWidths(stages.map((s) => s.value_cents), size.width), size.width, row);
+  const paths = sections(
+    funnelWidths(
+      stages.map((s) => s.value_cents),
+      size.width,
+    ),
+    size.width,
+    row,
+  );
 
   return (
     <div className="grid h-full grid-cols-[minmax(0,1fr)_96px] gap-3">
       <div ref={box} className="relative min-h-0">
-        <svg width={size.width} height={size.height} className="absolute inset-0 rounded-xl" aria-hidden>
+        <svg
+          width={size.width}
+          height={size.height}
+          className="absolute inset-0 rounded-xl"
+          aria-hidden
+        >
           {stages.map((s, i) => (
             <path key={s.stage} d={paths[i]} fill={FILL[s.stage]}>
               <title>{`${s.stage}: ${wholeMoney(s.value_cents)}, ${plural(s.count, 'deal')}`}</title>
             </path>
           ))}
-          {stages.slice(1).map((s, i) => <rect key={s.stage} y={(i + 1) * row - 1.5} width={size.width} height={3} fill="#fff" />)}
+          {stages.slice(1).map((s, i) => (
+            <rect key={s.stage} y={(i + 1) * row - 1.5} width={size.width} height={3} fill="#fff" />
+          ))}
           {stages.map((s, i) => (
-            <text key={s.stage} x={size.width / 2} y={(i + 0.5) * row} textAnchor="middle" dominantBaseline="central"
-              className={`pointer-events-none text-base font-bold ${s.stage === 'Negotiation' || s.stage === 'Won' ? 'fill-white' : 'fill-midnight'}`}>
+            <text
+              key={s.stage}
+              x={size.width / 2}
+              y={(i + 0.5) * row}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className={`pointer-events-none text-base font-bold ${s.stage === 'Negotiation' || s.stage === 'Won' ? 'fill-white' : 'fill-midnight'}`}
+            >
               {s.stage}
             </text>
           ))}
         </svg>
       </div>
-      <ul className="grid grid-rows-5 items-center text-right" aria-label="Value reaching each stage">
+      <ul
+        className="grid grid-rows-5 items-center text-right"
+        aria-label="Value reaching each stage"
+      >
         {stages.map((s) => (
           <li key={s.stage}>
             <span className="sr-only">{s.stage}: </span>
-            <b className="block font-mono text-[17px] leading-tight tracking-tighter">{wholeMoney(s.value_cents)}</b>
+            <b className="block font-mono text-[17px] leading-tight tracking-tighter">
+              {wholeMoney(s.value_cents)}
+            </b>
             <span className="text-muted text-sm">{plural(s.count, 'deal')}</span>
           </li>
         ))}

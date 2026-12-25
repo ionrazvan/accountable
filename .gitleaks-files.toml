@@ -1,0 +1,8 @@
+# For scanning the files on disk. The scan of git's history uses gitleaks' own rules alone, so a
+# .env that gets committed is still caught.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The git-ignored .env, and installed Python packages (gitleaks already skips node_modules)"
+paths = ['''^\.env$''', '''^\.venv/''']

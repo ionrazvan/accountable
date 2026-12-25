@@ -1,9 +1,9 @@
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
 from app.crm import activities, deals, models, organizations
 from app.crm.tables import activities as activity_table
-from app.crm.tables import contacts
+from app.crm.tables import contacts, insert_row
 from app.crm.tables import deals as deal_table
 from app.crm.tables import organizations as organization_table
 from app.db import Conn
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/contacts")
 
 def list_contacts(conn: Connection, *where) -> list[dict]:
     query = select(
-        contacts.c["id", "name", "email", "phone", "job_title", "organization_id", "status"],
+        *contacts.c["id", "name", "email", "phone", "job_title", "organization_id", "status"],
         organization_table.c.name.label("organization_name"),
         select(func.count())
         .where(deal_table.c.contact_id == contacts.c.id)
@@ -47,7 +47,7 @@ def read_all(conn: Conn):
 @router.post("", status_code=201)
 def add(data: models.Contact, conn: Conn):
     values = organizations.link_organization(conn, data.model_dump())
-    new_id = conn.execute(insert(contacts).values(values)).inserted_primary_key[0]
+    new_id = insert_row(conn, contacts, values)
     return get_contact(conn, new_id)
 
 

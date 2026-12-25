@@ -4,7 +4,12 @@ test('filtering by status, and adding a contact with a new organization', async 
   await page.goto('/contacts');
   const filter = page.getByRole('group', { name: 'Status' });
   const count = async (name: string) =>
-    Number((await filter.getByRole('button', { name: new RegExp(`^${name}`) }).innerText()).replace(/\D/g, ''));
+    Number(
+      (await filter.getByRole('button', { name: new RegExp(`^${name}`) }).innerText()).replace(
+        /\D/g,
+        '',
+      ),
+    );
   await expect(filter).toBeVisible();
   const [all, leads] = [await count('All'), await count('Leads')];
   expect(leads + (await count('Qualified')) + (await count('Customers'))).toBe(all);
@@ -27,5 +32,8 @@ test('filtering by status, and adding a contact with a new organization', async 
   await row(page, 'Wren Abbot').getByRole('link', { name: 'Wren Abbot' }).click();
   await page.goBack();
   await expect(page.getByRole('searchbox')).toHaveValue('wren');
-  await expect(filter.getByRole('button', { name: /^Leads/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(filter.getByRole('button', { name: /^Leads/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });

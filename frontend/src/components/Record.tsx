@@ -13,11 +13,21 @@ interface Props {
 export function RecordHeader({ name, badges, onEdit, onDelete }: Props) {
   return (
     <header className="mb-6 flex items-center gap-3">
-      <div className="min-w-0 break-words"><PageTitle>{name}</PageTitle></div>
+      <div className="min-w-0 break-words">
+        <PageTitle>{name}</PageTitle>
+      </div>
       {badges}
       <div className="ml-auto flex gap-2">
-        <button type="button" className="btn bg-white hover:bg-column" onClick={onEdit}><Pencil size={16} aria-hidden /> Edit</button>
-        <button type="button" className="btn text-raspberry-ink bg-white hover:bg-column" onClick={onDelete}><Trash2 size={16} aria-hidden /> Delete</button>
+        <button type="button" className="btn bg-white hover:bg-column" onClick={onEdit}>
+          <Pencil size={16} aria-hidden /> Edit
+        </button>
+        <button
+          type="button"
+          className="btn text-raspberry-ink bg-white hover:bg-column"
+          onClick={onDelete}
+        >
+          <Trash2 size={16} aria-hidden /> Delete
+        </button>
       </div>
     </header>
   );
@@ -29,7 +39,9 @@ export function Details({ items }: { items: [string, ReactNode][] }) {
       {items.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-muted font-semibold">{label}</dt>
-          <dd className="break-words whitespace-pre-line">{value || <span className="text-muted">None</span>}</dd>
+          <dd className="break-words whitespace-pre-line">
+            {value || <span className="text-muted">None</span>}
+          </dd>
         </div>
       ))}
     </dl>

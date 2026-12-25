@@ -1,15 +1,19 @@
 import { expect, type Page } from '@playwright/test';
 
-export const column = (page: Page, stage: string) => page.getByRole('region', { name: stage, exact: true });
-export const card = (page: Page, name: string) => page.locator('ul > li').filter({ hasText: name });
-export const names = (page: Page, stage: string) => column(page, stage).locator('ul > li h3').allInnerTexts();
+export const column = (page: Page, stage: string) =>
+  page.getByRole('region', { name: stage, exact: true });
+export const card = (page: Page, name: string) =>
+  page.locator('ul > li > [role=button]').filter({ hasText: name });
+export const names = (page: Page, stage: string) =>
+  column(page, stage).locator('ul > li h3').allInnerTexts();
 
 /** Drags a card with the mouse and drops it on a card (in its upper half) or on a column's empty space. */
 export async function drag(page: Page, name: string, to: { card: string } | { column: string }) {
   const from = (await card(page, name).boundingBox())!;
-  const target = 'card' in to
-    ? (await card(page, to.card).boundingBox())!
-    : (await column(page, to.column).locator('ul').boundingBox())!;
+  const target =
+    'card' in to
+      ? (await card(page, to.card).boundingBox())!
+      : (await column(page, to.column).locator('ul').boundingBox())!;
   await page.mouse.move(from.x + from.width / 2, from.y + 20);
   await page.mouse.down();
   await page.mouse.move(from.x + from.width / 2 + 10, from.y + 30, { steps: 3 });

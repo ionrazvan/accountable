@@ -1,10 +1,10 @@
 from datetime import UTC
 
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, insert, or_, select, update
+from sqlalchemy import Connection, delete, or_, select, update
 
 from app.crm import models
-from app.crm.tables import activities, contacts, deals, now_utc, organizations
+from app.crm.tables import activities, contacts, deals, insert_row, now_utc, organizations
 from app.db import Conn, find
 from app.errors import FieldError, NotFound
 
@@ -23,8 +23,8 @@ def timeline(conn: Connection, *where, order=None, limit=None) -> list[dict]:
     )
     query = (
         select(
-            activities.c["id", "contact_id", "deal_id", "type", "description"],
-            activities.c["happened_at", "follow_up_date", "done"],
+            *activities.c["id", "contact_id", "deal_id", "type", "description"],
+            *activities.c["happened_at", "follow_up_date", "done"],
             deals.c.name.label("deal_name"),
             contacts.c.name.label("contact_name"),
             deal_organization.c.name.label("deal_organization_name"),
@@ -74,7 +74,7 @@ def add(data: models.Activity, conn: Conn):
         raise FieldError("deal_id", "This deal no longer exists")
     values = data.model_dump()
     values["happened_at"] = values["happened_at"] or now_utc()
-    new_id = conn.execute(insert(activities).values(values)).inserted_primary_key[0]
+    new_id = insert_row(conn, activities, values)
     return timeline(conn, activities.c.id == new_id)[0]
 
 

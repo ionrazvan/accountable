@@ -1,6 +1,12 @@
 /** What the record forms share: sending only what changed, and showing what the backend refuses. */
 import type { FormEvent } from 'react';
-import { useForm, type DefaultValues, type FieldValues, type Path } from 'react-hook-form';
+import {
+  useForm,
+  useWatch,
+  type DefaultValues,
+  type FieldValues,
+  type Path,
+} from 'react-hook-form';
 import { ApiError, useSave, type Kind } from '../api';
 
 export function changedFields(before: object, after: object): Record<string, unknown> {
@@ -19,10 +25,17 @@ interface Options<T> {
   toChanges?: (before: object, after: object) => Record<string, unknown>;
 }
 
-export function useRecordForm<T extends FieldValues>({ kind, id, initial, toData, onSaved, toChanges = changedFields }: Options<T>) {
+export function useRecordForm<T extends FieldValues>({
+  kind,
+  id,
+  initial,
+  toData,
+  onSaved,
+  toChanges = changedFields,
+}: Options<T>) {
   const form = useForm<T>({ defaultValues: initial as DefaultValues<T> });
   const save = useSave(kind);
-  const values = form.watch();
+  const values = useWatch({ control: form.control }) as T;
   const dirty = Object.keys(changedFields(initial, values)).length > 0;
 
   const send = form.handleSubmit((current) => {
@@ -50,11 +63,20 @@ export function useRecordForm<T extends FieldValues>({ kind, id, initial, toData
   };
 
   // A problem with a field shows beside it; anything else shows above the buttons.
-  const error = save.error && !(save.error instanceof ApiError && save.error.status === 422)
-    ? `${save.error.message} Your changes are still here, so you can try again.`
-    : save.error
-      ? save.error.message
-      : undefined;
+  const error =
+    save.error && !(save.error instanceof ApiError && save.error.status === 422)
+      ? `${save.error.message} Your changes are still here, so you can try again.`
+      : save.error
+        ? save.error.message
+        : undefined;
 
-  return { form, values, dirty, submit, saving: save.isPending, error, errors: form.formState.errors };
+  return {
+    form,
+    values,
+    dirty,
+    submit,
+    saving: save.isPending,
+    error,
+    errors: form.formState.errors,
+  };
 }

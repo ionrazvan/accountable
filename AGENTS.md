@@ -14,6 +14,9 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 Update `docs/STATUS.md` when you finish a piece of work. A change also updates `docs/spec.md` to match what it builds.
 
 
-## Tests
+## Checks and tests
 
-`npm test` runs all the unit and end-to-end tests and fails if any fail.
+- `npm run check`: formatting, lint, types, secrets and all the tests. It must pass before a piece of work is finished
+- `npm run check:quick`: the same without the end-to-end tests, for use while working
+- `npm run format`: fixes the formatting
+- `npm test`: all the unit and end-to-end tests. Unit test coverage must be at least 80%

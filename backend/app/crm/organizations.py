@@ -1,11 +1,11 @@
 from fastapi import APIRouter
-from sqlalchemy import Connection, delete, func, insert, select, update
+from sqlalchemy import Connection, delete, func, select, update
 
 from app.crm import contacts, deals, models
 from app.crm.stages import OPEN
 from app.crm.tables import contacts as contact_table
 from app.crm.tables import deals as deal_table
-from app.crm.tables import organizations
+from app.crm.tables import insert_row, organizations
 from app.db import Conn, find
 from app.errors import FieldError, NotFound
 
@@ -19,7 +19,7 @@ def list_organizations(conn: Connection, *where) -> list[dict]:
 
     is_open = deal_table.c.stage.in_(OPEN)
     query = select(
-        organizations.c["id", "name", "website", "industry", "notes"],
+        *organizations.c["id", "name", "website", "industry", "notes"],
         per_organization(func.count(), contact_table).label("contact_count"),
         per_organization(func.count(), deal_table).label("deal_count"),
         per_organization(func.count(), deal_table, is_open).label("open_deal_count"),
@@ -35,12 +35,11 @@ def link_organization(conn: Connection, values: dict) -> dict:
     """For a contact or deal being saved: add the new organization named, or check the chosen one."""
     name = values.pop("organization_name", None)
     if name:
-        values["organization_id"] = conn.execute(
-            insert(organizations).values(name=name)
-        ).inserted_primary_key[0]
-    elif values.get("organization_id") is not None:
-        if not find(conn, organizations, values["organization_id"]):
-            raise FieldError("organization_id", "This organization no longer exists")
+        values["organization_id"] = insert_row(conn, organizations, {"name": name})
+    elif values.get("organization_id") is not None and not find(
+        conn, organizations, values["organization_id"]
+    ):
+        raise FieldError("organization_id", "This organization no longer exists")
     return values
 
 
@@ -49,7 +48,9 @@ def get_organization(conn: Connection, organization_id: int) -> dict:
     if not rows:
         raise NotFound("organization")
     return rows[0] | {
-        "contacts": contacts.list_contacts(conn, contact_table.c.organization_id == organization_id),
+        "contacts": contacts.list_contacts(
+            conn, contact_table.c.organization_id == organization_id
+        ),
         "deals": deals.list_deals(conn, deal_table.c.organization_id == organization_id),
     }
 
@@ -61,7 +62,7 @@ def read_all(conn: Conn):
 
 @router.post("", status_code=201)
 def add(data: models.Organization, conn: Conn):
-    new_id = conn.execute(insert(organizations).values(data.model_dump())).inserted_primary_key[0]
+    new_id = insert_row(conn, organizations, data.model_dump())
     return get_organization(conn, new_id)
 
 

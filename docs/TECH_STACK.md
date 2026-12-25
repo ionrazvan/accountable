@@ -12,7 +12,8 @@ For now it runs locally. Later, Supabase will provide sign-in and the database, 
 Commands are npm scripts in a `package.json` at the repo root, which also lists the frontend's packages, so they work the same on Mac, Linux and Windows. `frontend/` is not an npm workspace, because the development drive is exFAT, which can't hold the link a workspace needs:
 
 - `npm run dev` starts the backend and the frontend together
-- `npm test` runs all the tests and fails if any test fails
+- `npm test` runs all the tests and fails if any test fails or unit test coverage is under 80%
+- `npm run check` runs every check and all the tests, `npm run check:quick` leaves out the end-to-end tests, and `npm run format` fixes the formatting
 - `npm run seed` resets the database to the sample data
 - `npm run clear-data` deletes all the data and leaves the app empty
 
@@ -23,5 +24,9 @@ Testing will cover:
 1. Unit tests for the frontend, using Vitest
 2. Unit tests for the backend, using pytest
 3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`) with the installed Google Chrome. They start the app themselves, so `npm test` needs nothing else running.
+
+The checks are Prettier, ESLint and `tsc` for the frontend, ruff and ty for the backend, and gitleaks for the whole repo. No function may have a cyclomatic complexity over 15.
+
+`typescript` in `package.json` is TypeScript 6, because typescript-eslint can't use version 7 yet. `@typescript/native` is version 7, and is the `tsc` that checks the types.
 
 The tests use a database of their own, so running them never changes your data.

@@ -7,7 +7,9 @@ import pytest
 def linked(api):
     organization = api.add("organizations", name="Northwind")
     contact = api.add("contacts", name="Priya", organization_id=organization["id"])
-    deal = api.add("deals", name="Shelving", organization_id=organization["id"], contact_id=contact["id"])
+    deal = api.add(
+        "deals", name="Shelving", organization_id=organization["id"], contact_id=contact["id"]
+    )
     api.add("activities", contact_id=contact["id"], description="On the contact")
     api.add("activities", deal_id=deal["id"], description="On the deal")
     return organization, contact, deal
@@ -31,7 +33,7 @@ def test_deleting_an_organization_keeps_its_contacts_and_deals(api, linked):
 
 
 def test_deleting_a_contact_keeps_their_deals(api, linked):
-    organization, contact, deal = linked
+    _, contact, deal = linked
     delete(api, f"contacts/{contact['id']}")
     deal = api.get(f"deals/{deal['id']}")
     assert (deal["contact_id"], descriptions(deal)) == (None, ["On the deal"])
@@ -39,7 +41,7 @@ def test_deleting_a_contact_keeps_their_deals(api, linked):
 
 
 def test_deleting_a_deal_removes_only_its_own_activities(api, linked):
-    organization, contact, deal = linked
+    _, contact, deal = linked
     delete(api, f"deals/{deal['id']}")
     assert descriptions(api.get(f"contacts/{contact['id']}")) == ["On the contact"]
     assert api.get("organizations")[0]["contact_count"] == 1
@@ -53,17 +55,29 @@ def test_each_organizations_counts(api):
     for stage, value in [("New", 1000), ("Proposal", 250), ("Won", 9999), ("Lost", 5)]:
         api.add("deals", organization_id=organization["id"], stage=stage, value_cents=value)
     first, second = api.get("organizations")
-    assert (first["contact_count"], first["open_deal_count"], first["open_value_cents"], first["deal_count"]) == (2, 2, 1250, 4)
-    assert (second["contact_count"], second["open_deal_count"], second["open_value_cents"]) == (0, 0, 0)
+    assert (
+        first["contact_count"],
+        first["open_deal_count"],
+        first["open_value_cents"],
+        first["deal_count"],
+    ) == (2, 2, 1250, 4)
+    assert (second["contact_count"], second["open_deal_count"], second["open_value_cents"]) == (
+        0,
+        0,
+        0,
+    )
 
 
-@pytest.mark.parametrize("given, saved", [
-    ("example.com", "https://example.com"),
-    ("http://example.com/a", "http://example.com/a"),
-    ("HTTPS://Example.com", "HTTPS://Example.com"),
-    ("example.com:8080", "https://example.com:8080"),
-    ("  ", ""),
-])
+@pytest.mark.parametrize(
+    "given, saved",
+    [
+        ("example.com", "https://example.com"),
+        ("http://example.com/a", "http://example.com/a"),
+        ("HTTPS://Example.com", "HTTPS://Example.com"),
+        ("example.com:8080", "https://example.com:8080"),
+        ("  ", ""),
+    ],
+)
 def test_a_website_is_saved_as_a_web_address(api, given, saved):
     assert api.add("organizations", website=given)["website"] == saved
 
@@ -72,25 +86,32 @@ def future():
     return (datetime.now(UTC) + timedelta(hours=1)).isoformat()
 
 
-@pytest.mark.parametrize("kind, body, field", [
-    ("organizations", {}, "name"),
-    ("organizations", {"name": "   "}, "name"),
-    ("organizations", {"name": "A", "website": "not a site"}, "website"),
-    ("organizations", {"name": "A", "website": "ftp://example.com"}, "website"),
-    ("organizations", {"name": "A", "website": "javascript:alert(1)"}, "website"),
-    ("organizations", {"name": "A", "website": "mailto:a@example.com"}, "website"),
-    ("contacts", {"name": "A", "email": "name@example"}, "email"),
-    ("contacts", {"name": "A", "organization_id": 99}, "organization_id"),
-    ("contacts", {"name": "A", "status": "Friend"}, "status"),
-    ("deals", {"name": "A", "value_cents": -1}, "value_cents"),
-    ("deals", {"name": "A", "probability": -1}, "probability"),
-    ("deals", {"name": "A", "probability": 101}, "probability"),
-    ("deals", {"name": "A", "contact_id": 99}, "contact_id"),
-    ("activities", {"contact_id": 1, "description": ""}, "description"),
-    ("activities", {"contact_id": 1, "description": "A", "happened_at": "FUTURE"}, "happened_at"),
-    ("activities", {"description": "A"}, "contact_id"),
-    ("activities", {"contact_id": 1, "deal_id": 1, "description": "A"}, "contact_id"),
-])
+@pytest.mark.parametrize(
+    "kind, body, field",
+    [
+        ("organizations", {}, "name"),
+        ("organizations", {"name": "   "}, "name"),
+        ("organizations", {"name": "A", "website": "not a site"}, "website"),
+        ("organizations", {"name": "A", "website": "ftp://example.com"}, "website"),
+        ("organizations", {"name": "A", "website": "javascript:alert(1)"}, "website"),
+        ("organizations", {"name": "A", "website": "mailto:a@example.com"}, "website"),
+        ("contacts", {"name": "A", "email": "name@example"}, "email"),
+        ("contacts", {"name": "A", "organization_id": 99}, "organization_id"),
+        ("contacts", {"name": "A", "status": "Friend"}, "status"),
+        ("deals", {"name": "A", "value_cents": -1}, "value_cents"),
+        ("deals", {"name": "A", "probability": -1}, "probability"),
+        ("deals", {"name": "A", "probability": 101}, "probability"),
+        ("deals", {"name": "A", "contact_id": 99}, "contact_id"),
+        ("activities", {"contact_id": 1, "description": ""}, "description"),
+        (
+            "activities",
+            {"contact_id": 1, "description": "A", "happened_at": "FUTURE"},
+            "happened_at",
+        ),
+        ("activities", {"description": "A"}, "contact_id"),
+        ("activities", {"contact_id": 1, "deal_id": 1, "description": "A"}, "contact_id"),
+    ],
+)
 def test_bad_input_names_the_field(api, kind, body, field):
     api.add("contacts")
     api.add("deals")
@@ -101,11 +122,14 @@ def test_bad_input_names_the_field(api, kind, body, field):
     assert field in response.json()["errors"]
 
 
-@pytest.mark.parametrize("kind, changes, field", [
-    ("organizations", {"name": ""}, "name"),
-    ("contacts", {"name": None}, "name"),
-    ("deals", {"stage": None}, "stage"),
-])
+@pytest.mark.parametrize(
+    "kind, changes, field",
+    [
+        ("organizations", {"name": ""}, "name"),
+        ("contacts", {"name": None}, "name"),
+        ("deals", {"stage": None}, "stage"),
+    ],
+)
 def test_a_change_is_checked_too(api, kind, changes, field):
     record = api.add(kind)
     response = api.client.patch(f"/api/{kind}/{record['id']}", json=changes)
@@ -142,13 +166,18 @@ def test_a_new_organization_is_saved_with_the_record(api, kind):
     assert [each["name"] for each in api.get("organizations")] == ["Calder", "Northwind"]
 
 
-@pytest.mark.parametrize("kind, bad", [
-    ("contacts", {"email": "nope"}),
-    ("deals", {"contact_id": 99}),
-    ("deals", {"stage": "Won", "close_date": "2999-01-01"}),
-])
+@pytest.mark.parametrize(
+    "kind, bad",
+    [
+        ("contacts", {"email": "nope"}),
+        ("deals", {"contact_id": 99}),
+        ("deals", {"stage": "Won", "close_date": "2999-01-01"}),
+    ],
+)
 def test_neither_is_saved_if_one_fails(api, kind, bad):
-    response = api.client.post(f"/api/{kind}", json={"name": "A", "organization_name": "Northwind", **bad})
+    response = api.client.post(
+        f"/api/{kind}", json={"name": "A", "organization_name": "Northwind", **bad}
+    )
     assert response.status_code == 422
     assert api.get("organizations") == []
     assert api.get(kind) == []
