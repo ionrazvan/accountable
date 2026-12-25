@@ -1,1 +1,3 @@
+@AGENTS.md
+
 - Use uv for Python: `uv run` and `uv add`, never `pip install`.
