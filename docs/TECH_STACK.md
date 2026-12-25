@@ -25,7 +25,7 @@ Testing will cover:
 2. Unit tests for the backend, using pytest
 3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test (`@playwright/test`) with the installed Google Chrome. They start the app themselves, so `npm test` needs nothing else running.
 
-The checks are Prettier, ESLint and `tsc` for the frontend, ruff and ty for the backend, and gitleaks for the whole repo. No function may have a cyclomatic complexity over 15. lefthook runs all but the tests before each commit.
+The checks are Prettier, ESLint and `tsc` for the frontend, ruff and ty for the backend, and gitleaks for the whole repo. No function may have a cyclomatic complexity over 15. lefthook runs all but the tests before each commit, and GitHub Actions runs everything on each push.
 
 `typescript` in `package.json` is TypeScript 6, because typescript-eslint can't use version 7 yet. `@typescript/native` is version 7, and is the `tsc` that checks the types.
 
