@@ -1,5 +1,5 @@
 /** Logging a note, call or email (A1), and editing one. */
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { ApiError, useSave, type Activity, type ActivityType } from '../api';
 import { toLocalInput } from '../format';
@@ -17,7 +17,8 @@ interface Props {
 }
 
 export function ActivityForm({ contactId, dealId, activity, onClose }: Props) {
-  const [now] = useState(() => toLocalInput(new Date()));
+  // The time the field starts at. While it still shows this, no time has been typed.
+  const [now, setNow] = useState(() => toLocalInput(new Date()));
   const initial = {
     type: activity?.type ?? ('Note' as ActivityType),
     description: activity?.description ?? '',
@@ -29,7 +30,7 @@ export function ActivityForm({ contactId, dealId, activity, onClose }: Props) {
   const errors = form.formState.errors;
   const dirty = Object.keys(changedFields(initial, form.watch())).length > 0;
 
-  const submit = form.handleSubmit((values) => {
+  const send = form.handleSubmit((values) => {
     // A time left as it was isn't sent: a new activity then happens now.
     const { happened_at, follow_up_date, ...rest } = values;
     const data = {
@@ -45,7 +46,11 @@ export function ActivityForm({ contactId, dealId, activity, onClose }: Props) {
       {
         onSuccess: () => {
           if (onClose) onClose();
-          else form.reset({ ...initial, happened_at: toLocalInput(new Date()) });
+          else {
+            const next = toLocalInput(new Date());
+            setNow(next);
+            form.reset({ ...initial, happened_at: next });
+          }
         },
         onError: (error) => {
           if (!(error instanceof ApiError)) return;
@@ -56,6 +61,11 @@ export function ActivityForm({ contactId, dealId, activity, onClose }: Props) {
       },
     );
   });
+  // As in useRecordForm: a problem the backend found must not block the next try.
+  const submit = (event: FormEvent) => {
+    form.clearErrors();
+    return send(event);
+  };
   const error = save.error ? `${save.error.message} What you typed is still here.` : undefined;
 
   const fields = (

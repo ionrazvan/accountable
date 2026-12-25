@@ -5,7 +5,7 @@ import {
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Plus } from 'lucide-react';
-import { memo, useMemo, useRef, useState, type UIEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useDeals, useMoveDeal, type Deal } from '../api';
 import { columns, RECENT_DAYS, totals } from '../board';
@@ -38,10 +38,27 @@ const collisions: CollisionDetection = (args) => {
     ...args,
     pointerCoordinates: args.pointerCoordinates ?? { x: rect.left + rect.width / 2, y: rect.top + 10 },
   });
-  if (under.length === 0) return closestCorners(args);
+  // With the pointer between columns or off the board, the card stays where it is. Picking the
+  // nearest card instead can flip it between two columns until React gives up.
+  if (under.length === 0) return args.pointerCoordinates ? [{ id: args.active.id }] : closestCorners(args);
+  const column = under.find(({ id }) => typeof id === 'string');
+  const list = column && document.getElementById(`list-${column.id}`)?.getBoundingClientRect();
+  const y = args.pointerCoordinates?.y;
+  const outside = list && y !== undefined ? (y < list.top ? 'above' : y > list.bottom ? 'below' : undefined) : undefined;
+  // On a column's heading or button, only the column counts: cards scrolled out of sight still
+  // reach under them.
+  if (column && outside) return [{ ...column, data: { ...column.data, outside } }];
   const cards = under.filter(({ id }) => typeof id === 'number');
   return cards.length ? cards : under;
 };
+
+/** Whether a dragged card is lower than the other cards drawn in its column. */
+function isBelowCards(active: DragEndEvent['active'], ids: number[]) {
+  const others = ids.filter((id) => id !== active.id).map((id) => document.getElementById(`card-${id}`));
+  const last = others.filter((card) => card !== null).pop()?.getBoundingClientRect();
+  const top = active.rect.current.translated?.top;
+  return !!last && top !== undefined && top > last.top + last.height / 2;
+}
 
 function Board({ deals, onAdd }: { deals: Deal[]; onAdd: (stage: Stage) => void }) {
   const move = useMoveDeal();
@@ -117,12 +134,20 @@ function Board({ deals, onAdd }: { deals: Deal[]; onAdd: (stage: Stage) => void 
     setDrag({ from: deals, active: id, order: { ...order, [from]: order[from].filter((i) => i !== id), [to]: target } });
   }
 
-  function onDragEnd({ active, over }: DragEndEvent) {
+  function onDragEnd({ active, over, collisions }: DragEndEvent) {
     const id = active.id as number;
     if (!over) return setDrag(null);
     const stage = columnOf(order, id);
     let cards = order[stage];
-    if (typeof over.id === 'number' && cards.includes(over.id)) cards = arrayMove(cards, cards.indexOf(id), cards.indexOf(over.id));
+    const from = cards.indexOf(id);
+    if (typeof over.id === 'number' && cards.includes(over.id)) cards = arrayMove(cards, from, cards.indexOf(over.id));
+    // No card is under the pointer. Below the cards or on the column's button means the end of the
+    // column, and so does its heading for a card from another column.
+    else if (over.id === stage) {
+      const outside = collisions?.[0]?.data?.outside;
+      const toEnd = outside === 'below' || (outside === 'above' && byId.get(id)!.stage !== stage) || isBelowCards(active, cards);
+      if (toEnd) cards = arrayMove(cards, from, cards.length - 1);
+    }
     const index = cards.indexOf(id);
     if (stage === byId.get(id)!.stage && saved[stage].indexOf(id) === index) return setDrag(null);
     setDrag({ from: deals, active: null, order: { ...order, [stage]: cards } });
@@ -186,9 +211,18 @@ function Column({ stage, ids, byId, total, onAdd }: ColumnProps) {
   // A long column draws only its first cards, and more as it is scrolled, so that dragging stays quick.
   const [limit, setLimit] = useState(CARDS_AT_A_TIME);
   const drawn = useMemo(() => ids.slice(0, limit), [ids, limit]);
-  function onScroll({ currentTarget: list }: UIEvent<HTMLUListElement>) {
+  const listRef = useRef<HTMLUListElement>(null);
+  // Draw more when the end of what's drawn is near, or in view because the window is tall.
+  const drawMore = useCallback(() => {
+    const list = listRef.current!;
     if (list.scrollHeight - list.scrollTop - list.clientHeight < 400 && limit < ids.length) setLimit(limit + CARDS_AT_A_TIME);
-  }
+  }, [limit, ids.length]);
+  // Observing calls back at once, and again whenever the list changes size.
+  useEffect(() => {
+    const observer = new ResizeObserver(drawMore);
+    observer.observe(listRef.current!);
+    return () => observer.disconnect();
+  }, [drawMore]);
   return (
     <section ref={setNodeRef} aria-label={stage} className="bg-column flex min-h-0 flex-col rounded-[20px] p-1.5">
       <div className={`rounded-[15px] px-3.5 py-[13px] ${STAGE_COLOR[stage]}`}>
@@ -198,7 +232,7 @@ function Column({ stage, ids, byId, total, onAdd }: ColumnProps) {
         <p className="min-h-5 text-[13px] font-medium">{!isOpen(stage) && `Last ${RECENT_DAYS} days`}</p>
       </div>
       <SortableContext items={drawn} strategy={verticalListSortingStrategy}>
-        <ul onScroll={onScroll} className="mt-1.5 flex min-h-16 flex-1 flex-col gap-1.5 overflow-y-auto rounded-[14px] [scrollbar-width:none]">
+        <ul id={`list-${stage}`} ref={listRef} onScroll={drawMore} className="mt-1.5 flex min-h-16 flex-1 flex-col gap-1.5 overflow-y-auto rounded-[14px] [scrollbar-width:none]">
           {drawn.map((id) => {
             const deal = byId.get(id);
             return deal && <Card key={id} deal={deal} />;

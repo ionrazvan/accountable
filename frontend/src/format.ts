@@ -12,7 +12,7 @@ export const wholeMoney = (cents: number) => dollars.format(Math.round(cents / 1
 /** What was typed as an amount, in cents, or null if it isn't one. Empty is zero. */
 export function toCents(text: string): number | null {
   const plain = text.replace(/[$,\s]/g, '');
-  if (!/^-?\d*(\.\d{0,2})?$/.test(plain)) return null;
+  if (!/^(-?(\d+(\.\d{0,2})?|\.\d{1,2}))?$/.test(plain)) return null;
   return Math.round(Number(plain || 0) * 100) || 0;
 }
 

@@ -10,7 +10,7 @@ Everything is new except `docs/STATUS.md`. `README.md`, `course/` and `community
 
 | File | Purpose |
 |---|---|
-| `package.json`, `package-lock.json` | The npm scripts, with `frontend/` as a workspace. `concurrently` runs both servers and stops both together |
+| `package.json`, `package-lock.json` | The npm scripts and the frontend's packages (no npm workspace: see `docs/TECH_STACK.md`). `concurrently` runs both servers and stops both together |
 | `pyproject.toml`, `uv.lock` | Python 3.12, FastAPI, SQLAlchemy and pytest. pytest only looks in `backend/tests` |
 | `playwright.config.ts` | End-to-end tests in installed Chrome, one worker, with their own ports and database |
 | `docs/STATUS.md` | How to install, run, test, reset and clear, and what's done |
@@ -37,7 +37,7 @@ The sales code is in `crm/` so that a later area of the Business OS, such as inv
 
 | File | Purpose |
 |---|---|
-| `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html` | Setup, including passing `/api` to the backend |
+| `vite.config.ts`, `tsconfig.json`, `index.html` | Setup, including passing `/api` to the backend |
 | `src/main.tsx`, `src/index.css` | Routes, fonts, and the brand's colors as the Tailwind theme |
 | `src/api.ts` | Types, calls to the API, and the TanStack Query hooks |
 | `src/format.ts` | Money, dates, and whether something is late or overdue |
@@ -103,7 +103,7 @@ Each phase ends with its tests passing, its screens checked in a real browser at
 
 ### Phase 7: Finish
 
-1. Check speed with the data sizes in R4, and that the app works with the internet disconnected (R1).
+1. Check speed with the data sizes in R4, on a production build (`vite build`, then `vite preview`), and that the app works with the internet disconnected (R1).
 2. Check the keyboard, contrast, reduced motion, empty pages and error messages.
 3. Use the whole app by hand as a salesperson would, against the 11 success criteria in `docs/intent.md`.
 

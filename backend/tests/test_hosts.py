@@ -10,3 +10,8 @@ import pytest
 ])
 def test_only_this_computers_names_are_answered(client, host, status):
     assert client.get("/api/deals", headers={"host": host}).status_code == status
+
+
+@pytest.mark.parametrize("path", ["deals/abc", "contacts/NaN", "organizations/1.5"])
+def test_an_address_that_cannot_be_a_record_is_not_found(client, path):
+    assert client.get(f"/api/{path}").status_code == 404

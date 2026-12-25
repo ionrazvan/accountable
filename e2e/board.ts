@@ -25,6 +25,8 @@ export async function keyboardDrag(page: Page, name: string, keys: string[]) {
   await card(page, name).focus();
   await page.keyboard.press('Space');
   await expect(card(page, name).first()).toHaveAttribute('aria-pressed', 'true');
+  // dnd-kit starts listening for arrow keys one timer tick after pick-up.
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve)));
   for (const key of keys) {
     await page.keyboard.press(key);
     await page.waitForTimeout(150); // the cards glide into their new places

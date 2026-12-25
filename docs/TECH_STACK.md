@@ -9,7 +9,7 @@ Prefer popular, well-supported libraries to custom code, such as for the data ta
 
 For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
 
-Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
+Commands are npm scripts in a `package.json` at the repo root, which also lists the frontend's packages, so they work the same on Mac, Linux and Windows. `frontend/` is not an npm workspace, because the development drive is exFAT, which can't hold the link a workspace needs:
 
 - `npm run dev` starts the backend and the frontend together
 - `npm test` runs all the tests and fails if any test fails

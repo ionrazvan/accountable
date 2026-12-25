@@ -20,6 +20,9 @@ def error_response(status: int, message: str, errors: dict | None = None) -> JSO
 
 
 def on_invalid_input(_request: Request, error: RequestValidationError):
+    # An id in the address that isn't a number, so there can be no such record.
+    if any(problem["loc"][0] == "path" for problem in error.errors()):
+        return error_response(404, "This record doesn't exist.")
     errors = {}
     for problem in error.errors():
         field = str(problem["loc"][-1])

@@ -12,8 +12,8 @@ describe('money', () => {
     expect(wholeMoney(1_250_049)).toBe('$12,500');
   });
   it('reads what was typed', () => {
-    expect([toCents('$12,500.5'), toCents(''), toCents('-3'), toCents('.')]).toEqual([1_250_050, 0, -300, 0]);
-    expect([toCents('abc'), toCents('1.234'), toCents('1e5')]).toEqual([null, null, null]);
+    expect([toCents('$12,500.5'), toCents(''), toCents('-3'), toCents('.5')]).toEqual([1_250_050, 0, -300, 50]);
+    expect([toCents('abc'), toCents('1.234'), toCents('1e5'), toCents('.'), toCents('-')]).toEqual([null, null, null, null, null]);
   });
 });
 

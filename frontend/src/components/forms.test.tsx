@@ -1,8 +1,9 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import type { Contact, Organization } from '../api';
 import { deal, fakeBackend, renderApp } from '../test-utils';
+import { ActivityForm } from './ActivityForm';
 import { DealForm } from './DealForm';
 import { OrganizationForm } from './OrganizationForm';
 
@@ -134,4 +135,45 @@ it('offers to add a name only when it is not there already', async () => {
   const list = screen.getByRole('listbox');
   expect(within(list).getByRole('option', { name: 'Northwind' })).toBeInTheDocument();
   expect(within(list).queryByRole('option', { name: /^Add/ })).not.toBeInTheDocument();
+});
+
+it('sends a probability and date typed back to their old values with a stage change', async () => {
+  const backend = fakeBackend(lists);
+  renderApp(<DealForm deal={deal(7, { close_date: '2026-09-01' })} onClose={() => {}} />);
+  await userEvent.selectOptions(screen.getByLabelText('Stage'), 'Won');
+  fireEvent.change(screen.getByLabelText('Closed on'), { target: { value: '2026-09-01' } });
+  await userEvent.selectOptions(screen.getByLabelText('Stage'), 'Proposal');
+  await userEvent.clear(screen.getByLabelText('Probability (%)'));
+  await type('Probability (%)', '5');
+  await save();
+  await waitFor(() => expect(backend.saves()[0]?.body).toEqual({ stage: 'Proposal', probability: 5, close_date: '2026-09-01' }));
+});
+
+it('logs each activity as happening now unless a time is typed', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const backend = fakeBackend(lists);
+  renderApp(<ActivityForm dealId={7} />);
+  for (const [done, text] of ['first', 'second'].entries()) {
+    vi.setSystemTime(Date.now() + 5 * 60_000);
+    await type('Description', text);
+    await userEvent.click(screen.getByRole('button', { name: 'Log activity' }));
+    await waitFor(() => expect(screen.getByLabelText('Description')).toHaveValue(''));
+    expect(backend.saves()[done].body).not.toHaveProperty('happened_at');
+  }
+  vi.useRealTimers();
+});
+
+it('saves again once a value the server refused is corrected', async () => {
+  let refuse = true;
+  const backend = fakeBackend((method) => {
+    if (method === 'GET') return [200, []];
+    return refuse ? [422, { message: 'Please check the highlighted fields.', errors: { value_cents: 'Too large' } }] : [201, {}];
+  });
+  renderApp(<DealForm onClose={() => {}} />);
+  await type('Name', 'Big one');
+  await save();
+  await screen.findByText('Too large');
+  refuse = false;
+  await save();
+  await waitFor(() => expect(backend.saves()).toHaveLength(2));
 });

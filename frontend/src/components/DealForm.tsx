@@ -4,7 +4,7 @@ import { toCents, today } from '../format';
 import { atStage, isOpen, STAGES, type Stage } from '../stages';
 import { Field, FormDialog } from './FormDialog';
 import { Picker } from './Picker';
-import { useRecordForm } from './useRecordForm';
+import { changedFields, useRecordForm } from './useRecordForm';
 
 interface Props {
   deal?: Deal;
@@ -36,6 +36,13 @@ export function DealForm({ deal, organizationId, stage: startStage = 'New', onCl
     id: deal?.id,
     initial,
     onSaved: onClose,
+    // With a stage change, what was typed is sent even if it matches the old value (D6).
+    toChanges: (before, after) => {
+      const changes = changedFields(before, after);
+      // `after` holds a probability or date only if it was typed.
+      const entered = Object.entries(after).filter(([key]) => key === 'probability' || key === 'close_date');
+      return 'stage' in changes ? { ...changes, ...Object.fromEntries(entered) } : changes;
+    },
     toData: ({ organization_name, value, probability, close_date, ...rest }) => ({
       ...rest,
       value_cents: toCents(value) ?? 0,

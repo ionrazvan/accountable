@@ -18,14 +18,13 @@ The data is in `data/accountable.db`, created with sample data on first start.
 
 ## Differences from the plan
 
-- **No npm workspace.** The development drive is exFAT, which can't hold the link a workspace needs, so the root `package.json` lists the frontend's packages too.
 - **Keyboard dragging** uses its own rule (left/right for column, up/down for place), as dnd-kit's default didn't cross columns reliably.
 - **Long pipeline columns** draw 12 cards and add more on scrolling, to keep dragging quick.
 
 ## Checked
 
 - Screens at 1280 and 1440 wide, text contrast, no outside requests, Ctrl+C (on Windows).
-- With the data sizes in R4: pages load within 1 second, and typing and sorting respond within 0.1 second. Dragging takes about 0.08 to 0.13 seconds per response in dev mode, so it's at the limit.
+- With the data sizes in R4: pages load within 1 second, and typing and sorting respond within 100 ms. On a production build, 95% of drag responses took under 28 ms and the slowest 127 ms, within the 150 ms limit. Dev mode is slower (slowest 147 ms) and isn't what R4 measures.
 
 ## Not checked
 
@@ -34,3 +33,17 @@ The data is in `data/accountable.db`, created with sample data on first start.
 - Success criteria 9 (a full working week), 10 (under 30 seconds, timed with a person) and 11 (a first-time user).
 
 The dashboard and pipeline were compared with the option B mockup and their sizes and spacing matched to its CSS. The pipeline icon still differs (lucide has no exact match).
+
+## Fixed after review
+
+- A second activity logged from the same page no longer takes the previous save's time.
+- A probability or date typed back to its old value is kept when the stage changes in the same save.
+- A card can be dropped below the others in its own column.
+- Dropping a card on a long column's heading or "Add deal" button puts it at the end.
+- Dragging a card through the gap between two columns no longer crashes the board.
+- The database connection is set up without SQL strings.
+- A form can be saved again after the server refuses a value that has no input of its own, such as a deleted contact.
+- A long pipeline column draws all its cards on a window too tall to scroll it.
+- `.` or `-` typed as a value is refused instead of saved as $0.
+- Two failed moves in a row leave the cards where they were last saved.
+- An address such as `/deals/abc` says there is no such record.

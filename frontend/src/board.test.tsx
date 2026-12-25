@@ -62,3 +62,23 @@ it('puts the card back when saving fails', async () => {
   await waitFor(() => expect(order(client.getQueryData(['deals'])!, 'New')).toEqual([1, 2, 3]));
   expect(seen).toContainEqual([3, 1, 2]);
 });
+
+it('puts cards back where they were saved when two quick moves fail', async () => {
+  // The backend is down, so the list can't be fetched again either.
+  fakeBackend(() => [500, { message: 'Disk full' }]);
+  const client = new QueryClient();
+  client.setQueryData(['deals'], deals);
+  let move!: ReturnType<typeof useMoveDeal>;
+  function Probe() {
+    move = useMoveDeal();
+    return null;
+  }
+  render(<QueryClientProvider client={client}><Probe /></QueryClientProvider>);
+
+  act(() => {
+    move({ id: 3, stage: 'New', afterId: null });
+    move({ id: 2, stage: 'New', afterId: null });
+  });
+  await waitFor(() => expect(client.isMutating()).toBe(0));
+  expect(order(client.getQueryData(['deals'])!, 'New')).toEqual([1, 2, 3]);
+});

@@ -176,16 +176,23 @@ interface Move {
   afterId: number | null;
 }
 
+// The deals as last saved, while moves are waiting: what a failed move goes back to.
+const savedDeals = new WeakMap<QueryClient, Deal[]>();
+
 /** Moves a card at once, and puts it back with a message if the save fails (P5). */
 export function useMoveDeal() {
   const client = useQueryClient();
   const mutation = useMutation({
     mutationKey: ['move'],
     scope: { id: 'move' }, // one at a time, in the order the cards were dropped
-    mutationFn: ({ id, stage, afterId }: Move & { before?: Deal[] }) =>
+    mutationFn: ({ id, stage, afterId }: Move) =>
       request('POST', `deals/${id}/move`, { stage, after_id: afterId }),
-    onError: (error, { before, ...move }) => {
-      client.setQueryData(['deals'], before);
+    onSuccess: (_data, { id, stage, afterId }) => {
+      const saved = savedDeals.get(client);
+      if (saved) savedDeals.set(client, moveDeal(saved, id, stage, afterId, today()));
+    },
+    onError: (error, move) => {
+      client.setQueryData(['deals'], savedDeals.get(client));
       notify(`The deal couldn't be moved, so it's back where it was. ${error.message}`, () => start(move));
     },
     onSettled: () => {
@@ -196,9 +203,11 @@ export function useMoveDeal() {
 
   function start(move: Move) {
     void client.cancelQueries({ queryKey: ['deals'] });
-    const before = client.getQueryData<Deal[]>(['deals']);
+    // With a move still waiting, what's on screen isn't saved yet.
+    const current = client.getQueryData<Deal[]>(['deals']);
+    if (current && !client.isMutating({ mutationKey: ['move'] })) savedDeals.set(client, current);
     client.setQueryData<Deal[]>(['deals'], (deals) => deals && moveDeal(deals, move.id, move.stage, move.afterId, today()));
-    mutation.mutate({ ...move, before });
+    mutation.mutate(move);
   }
   return start;
 }

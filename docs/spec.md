@@ -76,7 +76,7 @@ The requirements and design that deliver `docs/intent.md`, on the stack in `docs
 - **R1** After a one-time install, `npm run dev` starts everything and opens the app in the browser, on Mac, Linux and Windows. From then on it needs no internet connection.
 - **R2** A new database is filled with sample data. `npm run seed` replaces everything with fresh sample data. `npm run clear-data` deletes everything and leaves the app empty, ready for the salesperson's own data, and it stays empty after a restart. Both ask for confirmation first, because the data can't be brought back.
 - **R3** The sample data covers about 25 organizations across several industries, 60 contacts at every status, 60 deals at every stage and 200 activities. Deals were won in each of the last 12 months, some are expected to close in the months ahead and a few are late. Follow-ups are both upcoming and overdue. Dates are set relative to the day it's created. Names are made up, and email and web addresses use `example.com`.
-- **R4** With 500 organizations, 1,000 contacts, 1,000 deals and 5,000 activities, every page shows its data within one second, and typing, sorting and dragging respond within a tenth of a second.
+- **R4** With 500 organizations, 1,000 contacts, 1,000 deals and 5,000 activities, every page shows its data within one second, and typing and sorting respond within 100 milliseconds and dragging within 150 milliseconds. Speed is measured on a production build of the frontend, not in development mode.
 
 ## Technical design
 

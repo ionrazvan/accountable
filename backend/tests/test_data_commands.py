@@ -1,15 +1,17 @@
+import sqlite3
 from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import func, select
+from sqlalchemy import create_engine, func, select
+from sqlalchemy.exc import OperationalError
 
 from app import manage
 from app.crm import sample_data
 from app.crm.stages import OPEN, STAGES
 from app.crm.tables import activities, contacts, deals, organizations
 from app.dates import months_back
-from app.db import make_engine, open_database
+from app.db import lock, make_engine, open_database
 
 TABLES = (organizations, contacts, deals, activities)
 
@@ -105,3 +107,16 @@ def test_the_sample_data_covers_what_it_should(tmp_path, today):
 
 def test_the_sample_names_are_all_different():
     assert len(set(sample_data.DEAL_NAMES)) == len(sample_data.DEAL_NAMES) == 60
+
+
+def test_foreign_keys_are_on_and_writers_take_turns(tmp_path):
+    path = tmp_path / "locked.db"
+    engine = open_database(path)
+    other = create_engine(f"sqlite:///{path}", connect_args={"timeout": 0, "isolation_level": "IMMEDIATE"})
+    with engine.begin() as conn:
+        assert conn.connection.dbapi_connection.getconfig(sqlite3.SQLITE_DBCONFIG_ENABLE_FKEY)
+        lock(conn)  # before anything is read, so nothing can change between a read and a write
+        with pytest.raises(OperationalError, match="locked"), other.begin() as second:
+            lock(second)
+    engine.dispose()
+    other.dispose()
