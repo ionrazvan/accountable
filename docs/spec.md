@@ -23,14 +23,14 @@ The requirements and design that deliver `docs/intent.md`, on the stack in `docs
 
 ### Contacts
 
-- **T1** Fields: name, email, phone, job title, organization, status (Lead, Qualified, Customer). A new contact is a Lead unless changed.
+- **T1** Fields: name, email, phone, job title, organization, status (Lead, Qualified, Customer). A new contact is a Lead unless changed. An email has to look like one, such as `name@example.com`; a phone number can be any text.
 - **T2** The table shows name, job title, organization, email, phone and status, with a filter: All, Leads, Qualified, Customers, each with its count.
 - **T3** In the contact and deal forms, typing a company name that isn't in the organization picker offers to add it, such as "Add Northwind Foods". It's saved together with the contact or deal, with only its name filled in.
 - **T4** The contact's page shows their details, organization, deals and timeline.
 
 ### Deals
 
-- **D1** Fields: name, organization, main contact, stage, value, probability of close (0 to 100%), close date. The date is labelled "Expected close" on an open deal and "Closed on" on a won or lost one. A new deal is at New, with that stage's probability, unless changed. A deal with no value counts as $0. Choosing a main contact fills in their organization if it's empty.
+- **D1** Fields: name, organization, main contact, stage, value, probability of close (0 to 100%), close date. The date is labelled "Expected close" on an open deal and "Closed on" on a won or lost one. A new deal is at New, with that stage's probability, unless changed. A deal with no value counts as $0, and a value can't be negative. Choosing a main contact fills in their organization if it's empty. The two can differ, such as when the contact is a consultant.
 - **D2** Each stage's usual probability of close is New 5%, Qualified 15%, Proposal 30%, Negotiation 50%, Won 100% and Lost 0%.
 - **D3** The table shows name, organization, main contact, stage, value, probability and close date.
 - **D4** A deal is late when it's open and its expected close date is before today. It's marked "Late" in the table, on its page and on its card.
@@ -39,7 +39,7 @@ The requirements and design that deliver `docs/intent.md`, on the stack in `docs
   - "Moved from Proposal to Negotiation" is added to the timeline
   - on moving to Won or Lost, the close date becomes today
   - on moving to Won, the main contact becomes a Customer
-  - on moving back to an open stage, the expected close date from before comes back, and the main contact stays a Customer
+  - on moving back to an open stage, the expected close date from before comes back (or is empty if there wasn't one, as for a deal added straight at Won or Lost), and the main contact stays a Customer
 - **D6** A probability or close date entered in the same save as a stage change is kept. A probability set by hand stays until the next stage change.
 - **D7** A deal added straight at Won or Lost follows the same date and customer rules, with no "Moved" entry.
 - **D8** A won or lost deal always has a close date, today or earlier, and its probability is fixed at 100% or 0%.
@@ -65,10 +65,11 @@ The requirements and design that deliver `docs/intent.md`, on the stack in `docs
 
 - **B1** Four headline figures: revenue won this month (with the number of deals and last month's revenue), open pipeline value (with the number of deals), expected revenue, and follow-ups due today or overdue.
 - **B2** A line chart of revenue won per month, and a bar chart of the number of deals won per month, both for the last 12 months including this one. A won deal counts in the month of its close date. Months with none show zero.
-- **B3** A funnel of value reaching each stage, from New to Won. Each open or won deal counts towards its current stage and every stage before it. Lost deals are left out. Each stage shows its value and number of deals.
+- **B3** A funnel of value reaching each stage, from New to Won. Each open deal, and each deal won in the last 12 months including this one, counts towards its current stage and every stage before it. Lost deals are left out. Each stage shows its value and number of deals.
 - **B4** Open follow-ups, overdue first and then by date, each with its description, contact or deal, date and a "Done" checkbox. The first 8 show, with "Show all" for the rest.
 - **B5** The 10 latest activities and "Moved" entries, each linking to its contact or deal.
 - **B6** All figures match the data each time the dashboard is opened, and after a follow-up is marked done.
+- **B7** With no deals yet, the funnel's panel shows a short message and an "Add deal" button in place of the funnel.
 
 ### Running it
 
@@ -141,7 +142,7 @@ The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b
 ### Layout
 
 - **Frame:** a white sidebar on the left with the Accountable name and the five sections, each with an icon. The rest is the `#F0F4F5` page background with white, rounded panels and no outlines.
-- **Dashboard:** the page title with a short tagline in Instrument Serif, then the four headline figures in a row. Below them, the revenue line chart with follow-ups on its right. Last, the funnel as the centerpiece, with the deals won bar chart on its left and recent activity on its right. The funnel runs from New at the top to Won at the bottom, narrowing smoothly, and its width at each stage is the value that reached it. Stage names sit inside the funnel, over their color. The two lists scroll inside their panels, so they never make a row taller.
+- **Dashboard:** the page title with a short tagline in Instrument Serif, then the four headline figures in a row. Below them, the revenue line chart with follow-ups on its right. Last, the funnel as the centerpiece, with the deals won bar chart on its left and recent activity on its right. The funnel runs from New at the top to Won at the bottom, narrowing smoothly, and its width at each stage is the value that reached it. Stage names sit inside the funnel, over their color, so a section is never narrower than its name needs, even at $0. The exact value is always beside it. The two lists scroll inside their panels, so they never make a row taller.
 - **Tables:** one panel per page. Search and filters are on the left above the table, the add button on the right. The name links to the record. Numbers are right-aligned.
 - **Record pages:** the name, status or stage, and edit and delete at the top. Details and linked records are on the left, the timeline on the right with the form to log an activity above it.
 - **Pipeline:** the six columns share the full width and scroll separately. Cards are white on a slightly darker column. A dragged card lifts, and a gap shows where it will land.
@@ -183,7 +184,7 @@ The look is option B in `docs/mockups/`: `option-b-dashboard.html` and `option-b
 | 3. Status filter and linked records | T2, T4, O3, D9 |
 | 4. Pipeline | P1 to P6, D2, D4 to D8 |
 | 5. Timelines and follow-ups | A1 to A4, D5, B4 |
-| 6. Dashboard figures | B1 to B6, D5 |
+| 6. Dashboard figures | B1 to B7, D5 |
 | 7. Look | Visual design |
 | 8. Used end to end in a real browser | A check by hand before it's called done |
 | 9. A full working week | All of the above, tried by a person; R2 |
