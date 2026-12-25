@@ -13,6 +13,8 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 
 Update `docs/STATUS.md` when you finish a piece of work. A change also updates `docs/spec.md` to match what it builds.
 
+At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`.
+
 
 ## Checks and tests
 
