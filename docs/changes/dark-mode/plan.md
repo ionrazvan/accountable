@@ -104,7 +104,7 @@ Each phase ends with `npm run check:quick` passing.
 | Black panels and shadows leave dialogs, cards and hovers hard to tell apart | `raised` and `hover` are lighter than what's behind them. Checked by eye in phase 4 |
 | New code brings back hardcoded colors | A unit test fails on a hex or `rgb()` color outside `index.css` |
 
-**To decide:** light mode already breaks the 4.5:1 rule in two places: the values in chart tooltips (revenue 4.0:1, deals won 2.4:1) and placeholder text (about 2.9:1). The intent says light mode stays exactly as it is, so this plan leaves both alone and only gets them right in dark mode. Fixing them would be a separate small change.
+**Left as it is:** light mode already breaks the 4.5:1 rule in two places: the values in chart tooltips (revenue 4.0:1, deals won 2.4:1) and placeholder text (about 2.9:1). The intent says light mode stays exactly as it is, so this change leaves both alone and only gets them right in dark mode.
 
 ## Proof
 
