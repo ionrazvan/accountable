@@ -161,7 +161,7 @@ export function DealForm({ deal, organizationId, stage, onClose }: Props) {
           <input
             {...props}
             inputMode="numeric"
-            className="field font-mono disabled:bg-page"
+            className="field font-mono disabled:bg-disabled"
             disabled={!isOpen(values.stage)}
             {...form.register('probability', {
               onChange: byHand('probability'),

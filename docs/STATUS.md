@@ -35,7 +35,7 @@ Dark mode, on Windows in Chrome:
 - Every section and record page, the dialogs, picker, message and chart tooltips at 1280 and 1440 wide. Hover, focus, errors, a disabled field, a dragged card and an empty app at 1280.
 - Light mode compared pixel by pixel with screenshots from before the change: only the toggle differs, apart from a few pixels of rendering noise that also vary between identical runs.
 - The production build looks the same as `npm run dev`.
-- Panels later changed from black to `#04232E`: the dashboard, pipeline, contacts, a contact page and its edit dialog looked at again at 1440, in dark mode only.
+- Panels later changed from black to `#04232E`: the dashboard, pipeline, contacts, a contact page and its edit dialog looked at again at 1440, in dark mode only. The disabled field too, after its fix below.
 - Light mode still falls short of 4.5:1 for chart tooltip values and placeholder text, as it did before. Dark mode passes.
 
 ## Not checked
@@ -60,3 +60,5 @@ The dashboard and pipeline were compared with the option B mockup and their size
 - Two failed moves in a row leave the cards where they were last saved.
 - An address such as `/deals/abc` says there is no such record.
 - Leaving the pipeline page no longer logs errors now and then (found by the first CI run).
+- In dark mode, a won or lost deal's locked probability looks different from the fields that can be changed.
+- The light and dark mode button still works when the browser blocks local storage. The choice just isn't remembered.

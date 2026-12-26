@@ -62,6 +62,18 @@ test('a half-written activity is still there after switching', async ({ page }) 
   await expect(description).toHaveValue('Talked about');
 });
 
+test('a locked field looks different from the others in dark mode', async ({ page }) => {
+  const deal = await create(page, 'deals', { name: 'Locked in', stage: 'Won' });
+  await openInDarkMode(page);
+  await page.goto(`/deals/${deal.id}`);
+  await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await expect(dialog(page).getByLabel('Value')).toHaveCSS('background-color', DARK_PAGE);
+  const probability = dialog(page).getByLabel('Probability (%)');
+  await expect(probability).toBeDisabled();
+  await expect(probability).not.toHaveCSS('background-color', DARK_PAGE);
+  await expect(probability).not.toHaveCSS('background-color', RAISED);
+});
+
 test.describe('in dark mode', () => {
   // The failed save below is deliberate.
   test.use({ allowedErrors: [/Failed to load resource/] });

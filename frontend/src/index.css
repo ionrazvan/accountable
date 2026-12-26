@@ -25,6 +25,7 @@
   --color-column: #e3eaec;
   --color-hover: #e3eaec;
   --color-column-hover: #cdd8db;
+  --color-disabled: #f0f4f5;
   --color-underline: #cdd8db;
   --color-won: #073b4c;
   --color-on-won: #fff;
@@ -64,6 +65,7 @@
   --color-column: #0b3442;
   --color-hover: #124556;
   --color-column-hover: #04232e;
+  --color-disabled: #124556;
   --color-underline: #4a6872;
   --color-won: #cdd8db;
   --color-on-won: #073b4c;

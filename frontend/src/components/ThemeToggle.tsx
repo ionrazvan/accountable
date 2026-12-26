@@ -9,8 +9,12 @@ export function ThemeToggle() {
   function toggle() {
     const theme = dark ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
     setDark(!dark);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // The browser can block storage. The mode still changes, but isn't remembered.
+    }
   }
 
   const Icon = dark ? Sun : Moon;

@@ -21,6 +21,7 @@ How to build `intent.md`, as described in `docs/spec.md` (C9 and Visual design).
 | `column` | Pipeline columns, chart grid lines | `#E3EAEC` | `#0B3442` |
 | `hover` | Hovered buttons | `#E3EAEC` | `#124556` |
 | `column-hover` | The hovered "Add deal" button in a column | `#CDD8DB` | `#04232E` |
+| `disabled` | Fields that can't be changed | `#F0F4F5` | `#124556` |
 | `underline` | Link underlines | `#CDD8DB` | `#4A6872` |
 | `won`, `on-won` | Won, Follow-ups due, messages, selected filter | `#073B4C`, white | `#CDD8DB`, `#073B4C` |
 | `lost`, `on-lost` | Lost | `#CDD8DB`, `#073B4C` | `#4A6872`, white |
