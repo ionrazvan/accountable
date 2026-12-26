@@ -1,6 +1,6 @@
 # Status
 
-The MVP is built: all seven phases of `docs/plan.md`. Dark mode is done too (`docs/changes/dark-mode/`).
+The MVP is built: all seven phases of `docs/changes/mvp/plan.md`. Dark mode is done too (`docs/changes/dark-mode/`).
 
 ## Running it
 
@@ -40,6 +40,7 @@ Dark mode, on Windows in Chrome:
 
 ## Not checked
 
+- Since dark mode's panels changed color: the Organizations and Deals pages, the 1280 width, hover and a dragged card.
 - Mac and Linux.
 - With the computer's network actually disconnected.
 - Success criteria 9 (a full working week), 10 (under 30 seconds, timed with a person) and 11 (a first-time user).

@@ -122,6 +122,7 @@ Each phase ends with `npm run check:quick` passing.
 
 - In dark mode, each text color has a contrast of at least 4.5:1 on every surface it's used on, including Won, Lost and the hover color.
 - In light mode, the same pairs pass, apart from the two listed under Risks.
+- In both modes, each fill, such as a hovered row or a locked field, stands out from what's behind it.
 - No component has a hardcoded hex or `rgb()` color.
 
 The existing unit tests pass unchanged, and coverage stays at 80% or more.

@@ -47,6 +47,16 @@ const DARK_ONLY: typeof PAIRS = [
   ['coral', ['raised']],
   ['placeholder', ['panel']],
 ];
+/** Each fill, and what it has to stand out from. Panels are left out: in dark mode they match the page. */
+const FILLS: typeof PAIRS = [
+  ['soft', ['panel']],
+  ['raised', ['page']],
+  ['column', ['page', 'panel']],
+  ['hover', ['page', 'panel', 'soft', 'raised']],
+  ['column-hover', ['column']],
+  ['disabled', ['panel', 'raised']],
+  ['page', ['raised']],
+];
 
 describe.each([
   ['light', light as Record<string, string>, PAIRS],
@@ -56,6 +66,13 @@ describe.each([
     '%s on %s has a contrast of at least 4.5:1',
     (text, surface) => {
       expect(contrast(color[text], color[surface])).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it.each(FILLS.flatMap(([fill, surfaces]) => surfaces.map((surface) => [fill, surface])))(
+    '%s stands out from %s',
+    (fill, surface) => {
+      expect(contrast(color[fill], color[surface])).toBeGreaterThan(1.05);
     },
   );
 });
