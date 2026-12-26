@@ -171,8 +171,9 @@ These colors change with the mode:
 | Used for | Light mode | Dark mode |
 |---|---|---|
 | Page background | `#F0F4F5` | `#04232E` |
-| Panels, cards and the sidebar | White | Black |
-| Dialogs, pickers and chart tooltips | White | `#0B3442` |
+| Panels, cards and the sidebar | White | `#04232E`, the same as the page |
+| Soft fills on panels, such as table stripes and hovered rows | `#F0F4F5` | `#0B3442` |
+| Dialogs, pickers, chart tooltips, and the edit and delete buttons on record pages | White | `#0B3442` |
 | Pipeline columns | `#E3EAEC` | `#0B3442` |
 | Hovered buttons | `#E3EAEC` | `#124556` |
 | Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |

@@ -31,7 +31,7 @@ export function Layout() {
               key={to}
               to={to}
               end={to === '/'}
-              className="hover:bg-page aria-[current=page]:bg-green aria-[current=page]:text-midnight mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold"
+              className="hover:bg-soft aria-[current=page]:bg-green aria-[current=page]:text-midnight mb-1 flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-semibold"
             >
               <Icon size={20} aria-hidden />
               {label}

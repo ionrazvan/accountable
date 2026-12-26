@@ -429,7 +429,7 @@ const CardFace = memo(function CardFace({ deal, lifted }: { deal: Deal; lifted?:
       <p className="text-muted truncate text-[13px]">{deal.organization_name}</p>
       <p className="mt-3 flex items-center justify-between">
         <b className="font-mono tracking-tight">{money(deal.value_cents)}</b>
-        <span className="bg-page rounded-md px-1.5 py-0.5 text-[13px] font-semibold">
+        <span className="bg-soft rounded-md px-1.5 py-0.5 text-[13px] font-semibold">
           {deal.probability}%
         </span>
       </p>

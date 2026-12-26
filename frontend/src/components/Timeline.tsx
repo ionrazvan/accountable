@@ -19,7 +19,7 @@ const ICONS: Record<ActivityType, typeof Phone> = {
 
 export function ActivityIcon({ type }: { type: ActivityType }) {
   const Icon = ICONS[type];
-  const color = type === 'Stage change' ? 'bg-green text-midnight' : 'bg-page';
+  const color = type === 'Stage change' ? 'bg-green text-midnight' : 'bg-soft';
   return (
     <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${color}`}>
       <Icon size={15} aria-label={type} />

@@ -20,6 +20,7 @@
   --color-muted: #4a6872;
   --color-page: #f0f4f5;
   --color-panel: #fff;
+  --color-soft: #f0f4f5;
   --color-raised: #fff;
   --color-column: #e3eaec;
   --color-hover: #e3eaec;
@@ -57,7 +58,8 @@
   --color-ink: #cdd8db;
   --color-muted: #9db2b9;
   --color-page: #04232e;
-  --color-panel: #000;
+  --color-panel: #04232e;
+  --color-soft: #0b3442;
   --color-raised: #0b3442;
   --color-column: #0b3442;
   --color-hover: #124556;

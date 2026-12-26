@@ -101,7 +101,7 @@ export function RecentActivity({ items }: { items: Activity[] }) {
     <ul className={LIST}>
       {items.map((item) => (
         <li key={item.id}>
-          <Link to={linkTo(item)} className="hover:bg-page flex gap-3 rounded-xl py-1.5">
+          <Link to={linkTo(item)} className="hover:bg-soft flex gap-3 rounded-xl py-1.5">
             <ActivityIcon type={item.type} />
             <span className="min-w-0 flex-1">
               <span className="line-clamp-2 text-[15px] leading-snug break-words">

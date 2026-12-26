@@ -33,8 +33,8 @@ function contrast(a: string, b: string): number {
 
 /** Each text color, and every background it's used on. */
 const PAIRS: [text: string, surfaces: string[]][] = [
-  ['ink', ['page', 'panel', 'raised', 'column', 'hover', 'column-hover']],
-  ['muted', ['page', 'panel', 'raised']],
+  ['ink', ['page', 'panel', 'soft', 'raised', 'column', 'hover', 'column-hover']],
+  ['muted', ['page', 'panel', 'soft', 'raised']],
   ['raspberry-text', ['panel', 'raised', 'hover']],
   ['on-won', ['won']],
   ['on-lost', ['lost']],

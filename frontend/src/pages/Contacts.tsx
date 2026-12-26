@@ -51,7 +51,7 @@ function StatusFilter({ contacts }: { contacts: Contact[] }) {
   const [params, setView] = useViewParams();
   const chosen = params.get('status') ?? '';
   return (
-    <div role="group" aria-label="Status" className="bg-page flex gap-1 rounded-xl p-1">
+    <div role="group" aria-label="Status" className="bg-soft flex gap-1 rounded-xl p-1">
       {['', ...STATUSES].map((status) => (
         <button
           key={status}

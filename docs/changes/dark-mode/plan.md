@@ -14,9 +14,10 @@ How to build `intent.md`, as described in `docs/spec.md` (C9 and Visual design).
 |---|---|---|---|
 | `ink` | Text, checkboxes | `#073B4C` | `#CDD8DB` |
 | `muted` | Secondary text | `#4A6872` | `#9DB2B9` |
-| `page` | Page, soft fills, row hover | `#F0F4F5` | `#04232E` |
-| `panel` | Panels, cards, sidebar, fields | White | Black |
-| `raised` | Dialogs, pickers, chart tooltips | White | `#0B3442` |
+| `page` | Page, soft fills in dialogs | `#F0F4F5` | `#04232E` |
+| `panel` | Panels, cards, sidebar, fields | White | `#04232E` |
+| `soft` | Soft fills on panels, row hover | `#F0F4F5` | `#0B3442` |
+| `raised` | Dialogs, pickers, chart tooltips, record edit and delete buttons | White | `#0B3442` |
 | `column` | Pipeline columns, chart grid lines | `#E3EAEC` | `#0B3442` |
 | `hover` | Hovered buttons | `#E3EAEC` | `#124556` |
 | `column-hover` | The hovered "Add deal" button in a column | `#CDD8DB` | `#04232E` |
@@ -101,7 +102,7 @@ Each phase ends with `npm run check:quick` passing.
 | A white flash on opening, mostly with `npm run dev`, which is how the app is really run | The stylesheet is linked in `index.html`. An end-to-end test holds back the app's code and checks that the page is already dark |
 | Linking the stylesheet changes the order of styles, or breaks the production build | Phase 3 checks the app with `npm run dev` and as a production build |
 | Recharts has its own colors: a white tooltip, and values in the line's color | The tooltip's background and text are set from tokens. SVG colors use `var(--color-...)`, which redraws without a refresh |
-| Black panels and shadows leave dialogs, cards and hovers hard to tell apart | `raised` and `hover` are lighter than what's behind them. Checked by eye in phase 4 |
+| Dark panels and shadows leave dialogs, cards and hovers hard to tell apart | `raised` and `hover` are lighter than what's behind them. Checked by eye in phase 4 |
 | New code brings back hardcoded colors | A unit test fails on a hex or `rgb()` color outside `index.css` |
 
 **Left as it is:** light mode already breaks the 4.5:1 rule in two places: the values in chart tooltips (revenue 4.0:1, deals won 2.4:1) and placeholder text (about 2.9:1). The intent says light mode stays exactly as it is, so this change leaves both alone and only gets them right in dark mode.

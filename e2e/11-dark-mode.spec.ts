@@ -3,7 +3,6 @@ import { create, dialog, expect, section, test } from './app';
 
 const LIGHT_PAGE = 'rgb(240, 244, 245)';
 const DARK_PAGE = 'rgb(4, 35, 46)';
-const BLACK = 'rgb(0, 0, 0)';
 const RAISED = 'rgb(11, 52, 66)';
 const SEA_MIST = 'rgb(205, 216, 219)';
 const MIDNIGHT = 'rgb(7, 59, 76)';
@@ -83,7 +82,7 @@ test.describe('in dark mode', () => {
     await page.goto('/');
 
     const revenue = page.getByRole('region', { name: 'Revenue won', exact: true });
-    await expect(revenue).toHaveCSS('background-color', BLACK);
+    await expect(revenue).toHaveCSS('background-color', DARK_PAGE);
     await expect(page.getByRole('region', { name: 'Revenue won this month' })).toHaveCSS(
       'color',
       MIDNIGHT,

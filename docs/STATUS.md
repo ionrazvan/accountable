@@ -35,6 +35,7 @@ Dark mode, on Windows in Chrome:
 - Every section and record page, the dialogs, picker, message and chart tooltips at 1280 and 1440 wide. Hover, focus, errors, a disabled field, a dragged card and an empty app at 1280.
 - Light mode compared pixel by pixel with screenshots from before the change: only the toggle differs, apart from a few pixels of rendering noise that also vary between identical runs.
 - The production build looks the same as `npm run dev`.
+- Panels later changed from black to `#04232E`: the dashboard, pipeline, contacts, a contact page and its edit dialog looked at again at 1440, in dark mode only.
 - Light mode still falls short of 4.5:1 for chart tooltip values and placeholder text, as it did before. Dark mode passes.
 
 ## Not checked

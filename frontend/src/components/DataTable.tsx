@@ -158,7 +158,7 @@ export function DataTable<T extends { id: number }>({
         <Empty title="Nothing matches" hint="Try other words or another filter.">
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn bg-soft hover:bg-hover"
             onClick={() => setView({ q: '', status: '', page: '' })}
           >
             Show all
@@ -200,7 +200,7 @@ export function DataTable<T extends { id: number }>({
             </thead>
             <tbody>
               {table.getRowModel().rows.map(({ original: row }) => (
-                <tr key={row.id} className="even:bg-page/60 hover:bg-page">
+                <tr key={row.id} className="even:bg-soft/60 hover:bg-soft">
                   {columns.map((column) => (
                     <td
                       key={column.id}
@@ -237,7 +237,7 @@ export function DataTable<T extends { id: number }>({
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn bg-soft hover:bg-hover"
                   disabled={page <= 1}
                   onClick={() => setView({ page: page > 2 ? String(page - 1) : '' })}
                 >
@@ -248,7 +248,7 @@ export function DataTable<T extends { id: number }>({
                 </span>
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn bg-soft hover:bg-hover"
                   disabled={page >= pages}
                   onClick={() => setView({ page: String(page + 1) })}
                 >

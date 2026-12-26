@@ -144,7 +144,7 @@ function DealsChart({ months }: { months: Month[] }) {
         <XAxis dataKey="name" {...AXIS} interval={0} tickFormatter={(name: string) => name[0]} />
         <Tooltip
           contentStyle={TOOLTIP}
-          cursor={{ fill: 'var(--color-page)' }}
+          cursor={{ fill: 'var(--color-soft)' }}
           formatter={(v) => [String(v), 'Deals won']}
         />
         <Bar
