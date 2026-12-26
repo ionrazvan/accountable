@@ -14,6 +14,8 @@ export default defineConfig({
     host: '127.0.0.1',
     port: webPort,
     strictPort: true,
+    // On Windows, watching this folder stops the tests from recreating it while the app runs.
+    watch: { ignored: ['**/coverage/**'] },
     // changeOrigin stays false so that the backend sees, and checks, the host the browser asked for.
     proxy: { '/api': { target: `http://127.0.0.1:${apiPort}`, changeOrigin: false } },
   },
