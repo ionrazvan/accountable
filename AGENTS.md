@@ -15,6 +15,8 @@ Update `docs/STATUS.md` when you finish a piece of work. A change also updates `
 
 At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md`.
 
+Then advise the person to push the change's branch to `origin` first. Once CI passes on it, they merge it into `main` and push `main`.
+
 
 ## Checks and tests
 
